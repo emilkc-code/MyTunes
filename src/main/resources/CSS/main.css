@@ -1,0 +1,134 @@
+.root {
+    -fx-background-color: rgb(23, 24, 28);
+}
+
+.table-view {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-alignment: CENTER_LEFT;
+    -fx-text-fill: rgb(150, 155, 165);
+}
+
+.table-view .column-header.right-align .label {
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.table-view .column-header.left-padding .label {
+    -fx-padding: 0 0 0 10;
+}
+
+.table-view .column-header.right-padding .label {
+    -fx-padding: 0 10 0 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent rgb(33, 35, 41) transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.table-cell {
+    -fx-text-alignment: CENTER_LEFT;
+}
+
+.table-cell.right-align {
+    -fx-text-alignment: CENTER_RIGHT;
+}
+
+.list-view {
+    -fx-background-color: rgb(28, 32, 40);
+}
+
+.slider {
+    -fx-cursor: HAND;
+}
+
+.slider .track {
+    -fx-background-color: rgb(43, 47, 55);
+}
+
+.slider .thumb {
+    -fx-background-color: rgb(255, 255, 255);
+}
+
+.button {
+    -fx-background-color: rgb(39, 42, 50);
+    -fx-text-fill: rgb(208, 210, 217);
+    -fx-background-radius: 10;
+    -fx-cursor: HAND;
+}
+
+.button:hover {
+    -fx-background-color: rgb(56, 58, 71);
+}
+
+.delete-button {
+    -fx-text-fill: rgb(230, 140, 150);
+}
+
+.delete-button:hover {
+    -fx-background-color: rgb(166, 71, 71);
+}
+
+.media-button {
+    -fx-background-radius: 100;
+}
+
+.green-button {
+    -fx-background-color: rgb(33, 190, 140);
+    -fx-text-fill: rgb(8, 20, 18);
+}
+
+.green-button:hover {
+    -fx-background-color: rgb(107, 211, 176);
+}
+
+.add-button {
+    -fx-text-fill: rgb(33, 190, 140);
+}
+
+.media-bar {
+    -fx-background-color: rgb(25, 26, 33);
+    -fx-border-color: rgb(33, 35, 41);
+    -fx-border-width: 2;
+}
+
+.media-tile {
+    -fx-background-color: rgb(28, 32, 40);
+    -fx-border-color: rgb(33, 35, 41);
+    -fx-border-width: 2;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+}
+
+.small-album {
+
+}
+
+.label {
+    -fx-text-fill: rgb(255, 255, 255);
+}
+
+.sub-text {
+    -fx-text-fill: rgb(150, 155, 165);
+}
+
+.text-field {
+    -fx-background-color: rgb(15, 16, 20);
+    -fx-background-radius: 10;
+    -fx-text-fill: rgb(100, 110, 110);
+}
+
+.text-field:hover {
+    -fx-background-color: rgb(22, 23, 28);
+}
+
+.divider {
+    -fx-border-color: rgb(33, 35, 41);
+}
