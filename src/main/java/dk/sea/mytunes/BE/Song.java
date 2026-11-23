@@ -8,6 +8,16 @@ public class Song {
     private int time;
     private String path;
 
+
+    public Song(int id, String title, String artist, String category, int time, String path){
+        setID(id);
+        setTitle(title);
+        setArtist(artist);
+        setCategory(category);
+        setTime(time);
+        setPath(path);
+
+    }
     public int getID() {
         return ID;
     }
@@ -54,5 +64,10 @@ public class Song {
 
     public void setPath(String path) {
         this.path = path;
+    }
+
+    @Override
+    public String toString() {
+        return title;
     }
 }
