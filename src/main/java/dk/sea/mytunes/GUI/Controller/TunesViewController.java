@@ -74,4 +74,54 @@ public class TunesViewController {
 
     stage.showAndWait();
   }
+
+  @FXML
+  protected void onPlayPauseButton(ActionEvent actionEvent) throws IOException {
+    System.out.println("Play/Pause");
+  }
+
+  @FXML
+  protected void onSkipBackwardButton(ActionEvent actionEvent) throws IOException {
+    System.out.println("Skip Backwards");
+  }
+
+  @FXML
+  protected void onSkipForwardButton(ActionEvent actionEvent) throws IOException {
+    System.out.println("Skip Forwards");
+  }
+
+  @FXML
+  protected void onFilterButton(ActionEvent actionEvent) throws IOException {
+    System.out.println("Apply Filter");
+  }
+
+  @FXML
+  protected void onDeletePlaylistButton(ActionEvent actionEvent) throws IOException {
+    System.out.println("Delete Playlist");
+  }
+
+  @FXML
+  protected void onDeleteSongButton(ActionEvent actionEvent) throws IOException {
+    System.out.println("Delete Song");
+  }
+
+  @FXML
+  protected void onRemoveSongButton(ActionEvent actionEvent) throws IOException {
+    System.out.println("Remove Song");
+  }
+
+  @FXML
+  protected void onAddSongButton(ActionEvent actionEvent) throws IOException {
+    System.out.println("Add Song");
+  }
+
+  @FXML
+  protected void onMoveSongUpButton(ActionEvent actionEvent) throws IOException {
+    System.out.println("Move Song Up");
+  }
+
+  @FXML
+  protected void onMoveSongDownButton(ActionEvent actionEvent) throws IOException {
+    System.out.println("Move Song Down");
+  }
 }

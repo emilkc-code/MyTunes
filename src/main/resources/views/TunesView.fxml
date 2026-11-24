@@ -30,7 +30,7 @@
                            <children>
                               <HBox alignment="CENTER_LEFT" prefWidth="100.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                  <children>
-                                    <Button maxHeight="40.0" maxWidth="40.0" minHeight="40.0" minWidth="40.0" mnemonicParsing="false" text="⏮">
+                                    <Button maxHeight="40.0" maxWidth="40.0" minHeight="40.0" minWidth="40.0" mnemonicParsing="false" onAction="#onSkipBackwardButton" text="⏮">
                                        <padding>
                                           <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
                                        </padding>
@@ -42,7 +42,7 @@
                                           <String fx:value="media-button" />
                                        </styleClass>
                                     </Button>
-                                    <Button maxHeight="50.0" maxWidth="50.0" minHeight="50.0" minWidth="50.0" mnemonicParsing="false" text="⏸">
+                                    <Button maxHeight="50.0" maxWidth="50.0" minHeight="50.0" minWidth="50.0" mnemonicParsing="false" onAction="#onPlayPauseButton" text="⏸">
                                        <font>
                                           <Font size="30.0" />
                                        </font>
@@ -55,7 +55,7 @@
                                           <String fx:value="green-button" />
                                        </styleClass>
                                     </Button>
-                                    <Button maxHeight="40.0" maxWidth="40.0" minHeight="40.0" minWidth="40.0" mnemonicParsing="false" text="⏭">
+                                    <Button maxHeight="40.0" maxWidth="40.0" minHeight="40.0" minWidth="40.0" mnemonicParsing="false" onAction="#onSkipForwardButton" text="⏭">
                                        <padding>
                                           <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
                                        </padding>
@@ -160,7 +160,7 @@
                                                 <Font size="16.0" />
                                              </font>
                                           </TextField>
-                                          <Button maxHeight="40.0" maxWidth="70.0" minHeight="40.0" minWidth="70.0" mnemonicParsing="false" prefWidth="80.0" text="Filter" HBox.hgrow="ALWAYS">
+                                          <Button maxHeight="40.0" maxWidth="70.0" minHeight="40.0" minWidth="70.0" mnemonicParsing="false" onAction="#onFilterButton" prefWidth="80.0" text="Filter" HBox.hgrow="ALWAYS">
                                              <font>
                                                 <Font name="System Bold" size="16.0" />
                                              </font>
@@ -234,7 +234,7 @@
                               <HBox prefHeight="0.0" prefWidth="0.0" styleClass="divider" />
                               <HBox alignment="CENTER_LEFT" maxHeight="35.0" minHeight="35.0" spacing="5.0">
                                  <children>
-                                    <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" minWidth="35.0" mnemonicParsing="false" onAction="#onEditPlaylist" prefWidth="100.0" styleClass="shadow1" text="New...">
+                                    <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" mnemonicParsing="false" onAction="#onEditPlaylist" prefWidth="100.0" styleClass="shadow1" text="New...">
                                        <font>
                                           <Font name="System Bold" size="16.0" />
                                        </font>
@@ -242,7 +242,7 @@
                                           <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
                                        </padding>
                                     </Button>
-                                    <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" minWidth="35.0" mnemonicParsing="false" onAction="#onEditPlaylist" prefWidth="100.0" styleClass="shadow1" text="Edit...">
+                                    <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" mnemonicParsing="false" onAction="#onEditPlaylist" prefWidth="100.0" styleClass="shadow1" text="Edit...">
                                        <font>
                                           <Font name="System Bold" size="16.0" />
                                        </font>
@@ -250,7 +250,7 @@
                                           <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
                                        </padding>
                                     </Button>
-                                    <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" minWidth="35.0" mnemonicParsing="false" prefWidth="100.0" text="Delete">
+                                    <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" mnemonicParsing="false" onAction="#onDeletePlaylistButton" prefWidth="100.0" text="Delete">
                                        <font>
                                           <Font name="System Bold" size="16.0" />
                                        </font>
@@ -319,7 +319,7 @@
                                  <children>
                                     <HBox alignment="CENTER_LEFT" spacing="5.0">
                                        <children>
-                                          <Button maxHeight="35.0" maxWidth="33.0" minHeight="33.0" minWidth="35.0" mnemonicParsing="false" prefWidth="100.0" styleClass="shadow1" text="↑">
+                                          <Button maxHeight="35.0" maxWidth="38.0" minHeight="35.0" mnemonicParsing="false" onAction="#onMoveSongUpButton" prefWidth="100.0" styleClass="shadow1" text="↑">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -327,7 +327,7 @@
                                                 <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
                                              </padding>
                                           </Button>
-                                          <Button maxHeight="33.0" maxWidth="35.0" minHeight="33.0" minWidth="35.0" mnemonicParsing="false" prefWidth="100.0" styleClass="shadow1" text="↓">
+                                          <Button maxHeight="35.0" maxWidth="38.0" minHeight="35.0" mnemonicParsing="false" onAction="#onMoveSongDownButton" prefWidth="100.0" styleClass="shadow1" text="↓">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -339,7 +339,7 @@
                                     </HBox>
                                     <StackPane alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
                                        <children>
-                                          <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" minWidth="35.0" mnemonicParsing="false" prefWidth="100.0" text="Delete">
+                                          <Button maxHeight="35.0" maxWidth="80.0" minHeight="35.0" mnemonicParsing="false" onAction="#onRemoveSongButton" prefWidth="100.0" text="Remove">
                                              <font>
                                                 <Font name="System Bold" size="16.0" />
                                              </font>
@@ -367,7 +367,7 @@
                               <String fx:value="media-tile" />
                            </styleClass>
                         </VBox>
-                        <Button maxHeight="50.0" maxWidth="50.0" minHeight="50.0" minWidth="50.0" mnemonicParsing="false" text="←">
+                        <Button maxHeight="50.0" maxWidth="50.0" minHeight="50.0" minWidth="50.0" mnemonicParsing="false" onAction="#onAddSongButton" text="←">
                            <font>
                               <Font name="System Bold" size="24.0" />
                            </font>
@@ -415,7 +415,7 @@
                               <HBox prefHeight="0.0" prefWidth="0.0" styleClass="divider" />
                               <HBox alignment="CENTER_LEFT" maxHeight="35.0" minHeight="35.0" spacing="5.0">
                                  <children>
-                                    <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" minWidth="35.0" mnemonicParsing="false" onAction="#onEditSong" prefWidth="100.0" styleClass="shadow1" text="New...">
+                                    <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" mnemonicParsing="false" onAction="#onEditSong" prefWidth="100.0" styleClass="shadow1" text="New...">
                                        <font>
                                           <Font name="System Bold" size="16.0" />
                                        </font>
@@ -423,7 +423,7 @@
                                           <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
                                        </padding>
                                     </Button>
-                                    <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" minWidth="35.0" mnemonicParsing="false" onAction="#onEditSong" prefWidth="100.0" styleClass="shadow1" text="Edit...">
+                                    <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" mnemonicParsing="false" onAction="#onEditSong" prefWidth="100.0" styleClass="shadow1" text="Edit...">
                                        <font>
                                           <Font name="System Bold" size="16.0" />
                                        </font>
@@ -431,7 +431,7 @@
                                           <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
                                        </padding>
                                     </Button>
-                                    <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" minWidth="35.0" mnemonicParsing="false" prefWidth="100.0" text="Delete">
+                                    <Button maxHeight="35.0" maxWidth="70.0" minHeight="35.0" mnemonicParsing="false" onAction="#onDeleteSongButton" prefWidth="100.0" text="Delete">
                                        <font>
                                           <Font name="System Bold" size="16.0" />
                                        </font>
