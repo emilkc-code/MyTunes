@@ -46,10 +46,28 @@
                         <Font name="System Bold" size="16.0" />
                      </font>
                   </Label>
-                  <TextField maxHeight="46.0" minHeight="45.0" HBox.hgrow="ALWAYS">
+                  <AnchorPane maxHeight="45.0" minHeight="45.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <ComboBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                     </children>
+                  </AnchorPane>
+               </children>
+               <VBox.margin>
+                  <Insets left="20.0" right="20.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" prefHeight="100.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <Label maxHeight="35.0" maxWidth="120.0" minHeight="35.0" minWidth="120.0" styleClass="sub-text" text="Album">
                      <font>
-                        <Font size="16.0" />
-                     </font></TextField>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <AnchorPane maxHeight="45.0" minHeight="45.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <ComboBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                     </children>
+                  </AnchorPane>
                </children>
                <VBox.margin>
                   <Insets left="20.0" right="20.0" />
