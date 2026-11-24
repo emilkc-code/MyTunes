@@ -14,6 +14,37 @@ import java.io.IOException;
 import java.util.function.Consumer;
 
 public class TunesViewController {
+  private class SceneLoader {
+    public String view;
+    public String title;
+    public int width;
+    public int height;
+
+    private <C> void setupScene(ActionEvent actionEvent, Consumer<C> configurator) throws IOException {
+      FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(view));
+      Scene scene = new Scene(fxmlLoader.load(), width, height);
+
+      C controller = fxmlLoader.getController();
+      if (configurator != null) {
+        configurator.accept(controller);
+      }
+
+      loadScene(actionEvent, scene);
+    }
+
+    private void loadScene(ActionEvent actionEvent, Scene scene) {
+      Stage stage = new Stage();
+      stage.setTitle(title);
+      stage.setScene(scene);
+
+      Window owner = ((Node) actionEvent.getSource()).getScene().getWindow();
+      stage.initOwner(owner);
+      stage.initModality(Modality.WINDOW_MODAL);
+
+      stage.showAndWait();
+    }
+  }
+
   @FXML
   protected void onEditSong(ActionEvent actionEvent) throws IOException {
     Button button = (Button) actionEvent.getSource();
@@ -21,13 +52,14 @@ public class TunesViewController {
     boolean isEditing;
     isEditing = button.getText().equals("Edit...");
 
-    loadScene(
-            actionEvent,
-            "/views/EditSongView.fxml",
-            "Add/Edit Song",
-            600,
-            478,
-            (EditSongViewController controller) -> controller.setIsEditing(isEditing)
+    SceneLoader sceneLoader = new SceneLoader();
+    sceneLoader.view  = "/views/EditSongView.fxml";
+    sceneLoader.title = "Add/Edit Playlist";
+    sceneLoader.width = 600;
+    sceneLoader.height = 478;
+
+    sceneLoader.setupScene(actionEvent,
+                          (EditSongViewController controller) -> controller.setIsEditing(isEditing)
     );
   }
 
@@ -38,41 +70,15 @@ public class TunesViewController {
     boolean isEditing;
     isEditing = button.getText().equals("Edit...");
 
-    loadScene(
-            actionEvent,
-            "/views/EditPlaylistView.fxml",
-            "Add/Edit Playlist",
-            600,
-            210,
-            (EditPlaylistViewController controller) -> controller.setIsEditing(isEditing)
+    SceneLoader sceneLoader = new SceneLoader();
+    sceneLoader.view  = "/views/EditPlaylistView.fxml";
+    sceneLoader.title = "Add/Edit Playlist";
+    sceneLoader.width = 600;
+    sceneLoader.height = 210;
+
+    sceneLoader.setupScene(actionEvent,
+                          (EditPlaylistViewController controller) -> controller.setIsEditing(isEditing)
     );
-  }
-
-  private <C> void loadScene(
-          ActionEvent actionEvent,
-          String view,
-          String title,
-          int width,
-          int height,
-          Consumer<C> configurator
-  ) throws IOException {
-    FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(view));
-    Scene scene = new Scene(fxmlLoader.load(), width, height);
-
-    C controller = fxmlLoader.getController();
-    if (configurator != null) {
-      configurator.accept(controller);
-    }
-
-    Stage stage = new Stage();
-    stage.setTitle(title);
-    stage.setScene(scene);
-
-    Window owner = ((Node) actionEvent.getSource()).getScene().getWindow();
-    stage.initOwner(owner);
-    stage.initModality(Modality.WINDOW_MODAL);
-
-    stage.showAndWait();
   }
 
   @FXML
