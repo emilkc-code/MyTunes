@@ -139,7 +139,21 @@
 }
 
 .text-field:hover {
-    -fx-background-color: derive(-textfield-color, 18%);
+    -fx-background-color: derive(-textfield-color, 10%);
+}
+
+.combo-box {
+    -combobox-color: rgb(15, 16, 20);
+    -fx-background-color: -combobox-color;
+    transition: -fx-background-color 0.15s;
+    -fx-background-radius: 10;
+    -fx-border-color: rgb(33, 35, 41);
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+}
+
+.combo-box:hover {
+    -fx-background-color: derive(-combobox-color, 10%);
 }
 
 .shadow1 {
