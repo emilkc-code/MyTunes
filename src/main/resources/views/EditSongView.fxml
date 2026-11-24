@@ -30,7 +30,7 @@
                         <Font name="System Bold" size="16.0" />
                      </font>
                   </Label>
-                  <TextField maxHeight="46.0" minHeight="46.0" HBox.hgrow="ALWAYS">
+                  <TextField fx:id="titleTextField" maxHeight="46.0" minHeight="46.0" HBox.hgrow="ALWAYS">
                      <font>
                         <Font size="16.0" />
                      </font></TextField>
@@ -48,7 +48,7 @@
                   </Label>
                   <AnchorPane maxHeight="45.0" minHeight="45.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <ComboBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                        <ComboBox fx:id="artistComboBox" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                      </children>
                   </AnchorPane>
                </children>
@@ -65,7 +65,7 @@
                   </Label>
                   <AnchorPane maxHeight="45.0" minHeight="45.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <ComboBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                        <ComboBox fx:id="albumComboBox" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                      </children>
                   </AnchorPane>
                </children>
@@ -82,7 +82,7 @@
                   </Label>
                   <AnchorPane maxHeight="45.0" minHeight="45.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <ComboBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                        <ComboBox fx:id="genreComboBox" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                      </children>
                   </AnchorPane>
                </children>

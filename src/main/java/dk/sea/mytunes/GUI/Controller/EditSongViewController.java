@@ -1,8 +1,10 @@
 package dk.sea.mytunes.GUI.Controller;
 
+import dk.sea.mytunes.BE.Song;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
@@ -14,6 +16,15 @@ import java.io.File;
 public class EditSongViewController {
   @FXML
   private Label modeLabel;
+
+  @FXML
+  private TextField titleTextField;
+  @FXML
+  private ComboBox artistComboBox;
+  @FXML
+  private ComboBox albumComboBox;
+  @FXML
+  private ComboBox genreComboBox;
 
   public void setIsEditing(boolean isEditing) {
     if (isEditing) {
@@ -30,10 +41,21 @@ public class EditSongViewController {
     stage.close();
   }
 
+
+
   @FXML
   protected void onSaveButton(ActionEvent event) {
-    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-    stage.close();
+    String title  = titleTextField.getText();
+    String artist = artistComboBox.getPromptText();
+    String album  = albumComboBox.getPromptText();
+    String genre  = genreComboBox.getPromptText();
+
+    Song song = new Song(-1, title, artist, genre, -1, "");
+    //if (BLL.isValid(song)) {
+    //  saveSong();
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+      stage.close();
+    //} else {
   }
 
   @FXML

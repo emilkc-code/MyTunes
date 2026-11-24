@@ -8,7 +8,6 @@ public class Song {
     private int time;
     private String path;
 
-
     public Song(int id, String title, String artist, String category, int time, String path){
         setID(id);
         setTitle(title);
@@ -16,8 +15,8 @@ public class Song {
         setCategory(category);
         setTime(time);
         setPath(path);
-
     }
+
     public int getID() {
         return ID;
     }
