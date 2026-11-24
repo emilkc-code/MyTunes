@@ -20,7 +20,13 @@ public class EditPlaylistViewController {
   }
 
   @FXML
-  protected void closeWindow(ActionEvent event) {
+  protected void onCancelButton(ActionEvent event) {
+    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    stage.close();
+  }
+
+  @FXML
+  protected void onSaveButton(ActionEvent event) {
     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
     stage.close();
   }
