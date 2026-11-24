@@ -28,7 +28,7 @@ public class TunesViewController {
             "/views/EditSongView.fxml",
             "Add/Edit Song",
             600,
-            400,
+            478,
             (EditSongViewController controller) -> controller.setIsEditing(isEditing)
     );
   }
