@@ -68,8 +68,8 @@
                         <Font name="System Bold" size="16.0" />
                      </font>
                   </Label>
-                  <TextField maxHeight="35.0" minHeight="35.0" HBox.hgrow="ALWAYS" />
-                  <Button maxHeight="35.0" maxWidth="80.0" minHeight="35.0" minWidth="80.0" mnemonicParsing="false" styleClass="shadow1" text="Browse" HBox.hgrow="ALWAYS">
+                  <TextField fx:id="filePathTextField" maxHeight="35.0" minHeight="35.0" HBox.hgrow="ALWAYS" />
+                  <Button maxHeight="35.0" maxWidth="80.0" minHeight="35.0" minWidth="80.0" mnemonicParsing="false" onAction="#openFileBrowser" styleClass="shadow1" text="Browse" HBox.hgrow="ALWAYS">
                      <HBox.margin>
                         <Insets left="10.0" />
                      </HBox.margin>
