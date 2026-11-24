@@ -14,10 +14,14 @@ public interface MyTunesDataAccess {
 
     Map<Integer, List<Integer>> getAllRelation() throws Exception;
 
-    String create(String newSong) throws Exception;
+    Song createSong(Song newSong) throws Exception;
+    Playlist createPlaylist(Playlist playlist) throws Exception;
 
-    void update(String str) throws Exception;
 
-    void delete(String str) throws Exception;
+    Playlist updatePlayList(Playlist playlist) throws Exception;
+    Song updateSong(Song song) throws Exception;
+
+    void deleteSong(Song song) throws Exception;
+    void deletePlaylist(Playlist playlist) throws Exception;
 
 }

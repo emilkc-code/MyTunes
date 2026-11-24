@@ -33,9 +33,11 @@ public class Playlist {
         return songIDs;
     }
 
-    public void addSong(Song newSong) {
-        songIDs.add(newSong.getID());
+    public void addSong(int id) {
+        songIDs.add(id);
     }
+
+    public void removeSong(int id) {songIDs.remove(id);}
 
     @Override
     public String toString() {
