@@ -44,11 +44,11 @@ public class Song {
     }
 
     public String getAlbum() {
-        return artist;
+        return album;
     }
 
     public void setAlbum(String album) {
-        this.artist = album;
+        this.album = album;
     };
 
     public String getGenre() {
