@@ -23,10 +23,9 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public class TunesViewController {
-    public TunesViewController() throws Exception {
-    }
+  public TunesViewController() throws Exception {}
 
-    private class SceneLoader {
+  private static class SceneLoader {
     public String view;
     public String title;
     public int width;
@@ -187,8 +186,5 @@ public class TunesViewController {
             throw new RuntimeException(e);
         }*/
     });
-
-
-
   }
 }
