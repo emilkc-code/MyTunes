@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
-    <file url="file://$PROJECT_DIR$/src/main/java/dk/sea/mytunes/DAL/DB_Helper.java" value="15f25fa6-82c5-4359-b80c-4264933cea54" />
+    <file url="file://$PROJECT_DIR$/src/main/java/dk/sea/mytunes/DAL/DBHelper.java" value="15f25fa6-82c5-4359-b80c-4264933cea54" />
     <file url="file://$PROJECT_DIR$/src/main/java/dk/sea/mytunes/DAL/SongDAO_DB.java" value="15f25fa6-82c5-4359-b80c-4264933cea54" />
   </component>
 </project>

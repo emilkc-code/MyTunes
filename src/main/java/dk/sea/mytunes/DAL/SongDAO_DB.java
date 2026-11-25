@@ -95,7 +95,7 @@ public class SongDAO_DB implements MyTunesDataAccess {
     try (Connection conn = connector.getConnection();
          PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS) ) {
       int id;
-      DB_Helper.setupPreparedStatement(stmt, song);
+      DBHelper.setupPreparedStatement(stmt, song);
       stmt.executeUpdate();
 
       try (ResultSet rs = stmt.getGeneratedKeys()) {
@@ -117,7 +117,7 @@ public class SongDAO_DB implements MyTunesDataAccess {
     
     try (Connection conn = connector.getConnection();
          PreparedStatement stmt = conn.prepareStatement(sqlUP)) {
-      DB_Helper.setupPreparedStatement(stmt, song);
+      DBHelper.Songs.setupPreparedStatement(stmt, song);
       stmt.setInt(7, song.getID());
     } catch (SQLException e) {
       throw new RuntimeException("somehow, could not insert anything", e);
@@ -131,9 +131,9 @@ public class SongDAO_DB implements MyTunesDataAccess {
     Playlist newPlaylist;
     
     try (Connection conn = connector.getConnection()) {
-      int id = DB_Helper.insertAndGetKeys(conn, playlist);
+      int id = DBHelper.Playlists.insertAndGetKeys(conn, playlist);
       newPlaylist = new Playlist(id, playlist.getName());
-      DB_Helper.insertRelations(conn, playlist, newPlaylist, id);
+      DBHelper.Playlists.insertRelations(conn, playlist, newPlaylist, id);
     } catch (SQLException ex) {
       ex.printStackTrace();
       throw new Exception("Could not create playlist or relation", ex);
@@ -144,19 +144,19 @@ public class SongDAO_DB implements MyTunesDataAccess {
 
   @Override
   public Playlist updatePlayList(Playlist playlist) throws Exception{
-    DB_Helper.wipeRelations(playlist);
-    DB_Helper.insertSong(playlist);
-    DB_Helper.constructRelations(playlist);
+    DBHelper.Playlists.wipeRelations(playlist);
+    DBHelper.Playlists.insertSong(playlist);
+    DBHelper.Playlists.constructRelations(playlist);
     return null;
   }
   
   @Override
   public void deleteSong(Song song) throws Exception{
-    DB_Helper.delete("Song", song.getID());
+    DBHelper.delete("Song", song.getID());
   }
 
   @Override
   public void deletePlaylist(Playlist playlist) throws Exception{
-    DB_Helper.delete("Playlist", playlist.getID());
+    DBHelper.delete("Playlist", playlist.getID());
   }
 }
