@@ -2,6 +2,7 @@ package dk.sea.mytunes.BLL;
 
 import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
+import dk.sea.mytunes.DAL.DBHelper;
 import dk.sea.mytunes.DAL.MyTunesDataAccess;
 import dk.sea.mytunes.DAL.SongDAO_DB;
 
@@ -10,32 +11,31 @@ import java.util.List;
 import java.util.Map;
 
 public class Tom {
-
+/*
     public void main() throws Exception {
-       /* MyTunesDataAccess dao = new SongDAO_DB();
-        Playlist pl = new Playlist(-1, "test2");
+        SongDAO_DB dao = new SongDAO_DB();
+        // Create
+        Playlist pl = new Playlist(-1, "BoomerBangers");
+        Song sg = dao.createSong(new Song(-1, "Forevigt", "Volbeat", "top 100 p3", "Soft-rock", 0, "C:Drev"));
         pl.addSong(1);
-        pl.addSong(2);
         pl = dao.createPlaylist(pl);
-        System.out.println(dao.getAllRelation());
-        pl.removeSong(1);
-        pl.setName("Unga Test 9000");
-        pl = dao.updatePlayList(pl);
+        // read
+        for (Song s : dao.getAllSongs()){
+            System.out.println("Song: " + s.getTitle());
 
-
-
-        Song tempSong = new Song(-1, "Monster", "Skillet", "Soft-Rock", 0, "Ungabunga C drev");
-        tempSong = dao.createSong(tempSong);
-        System.out.println(tempSong.getID());
-        dao.deleteSong(tempSong);
-
-
-
-        Playlist tempPlay = new Playlist(-1, "TestList1");
-        tempPlay.addSong(1);
-        tempPlay.addSong(2);
-        tempPlay = dao.createPlaylist(tempPlay);
-        System.out.println(tempPlay.getID());
-        dao.deletePlaylist(tempPlay); */
         }
+        for (Playlist p : dao.getAllPlaylists()){
+            System.out.println("Playlist: " + p.getName());
+        }
+        System.out.println(dao.getAllRelation());
+        // Update
+        sg.setTitle("New title set");
+        sg = dao.updateSong(sg);
+        // read
+        for (Song k : dao.getAllSongs()){
+            System.out.println("New list of songs: " + k);
+
+        }*/
+
+
 }

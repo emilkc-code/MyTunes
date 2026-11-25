@@ -83,7 +83,6 @@ public class SongDAO_DB implements MyTunesDataAccess {
         relations.computeIfAbsent(pID, k -> new ArrayList<>()).add(sID);
       }
     }
-    System.out.println(relations.size());
     return relations;
   } // Finito
 
@@ -153,12 +152,12 @@ public class SongDAO_DB implements MyTunesDataAccess {
   }
   
   @Override
-  public void deleteSong(Song song) throws Exception{
+  public void deleteSong(Song song) {
     DBHelper.delete("Song", song.getID());
   }
 
   @Override
-  public void deletePlaylist(Playlist playlist) throws Exception{
+  public void deletePlaylist(Playlist playlist) {
     DBHelper.delete("Playlist", playlist.getID());
   }
 }
