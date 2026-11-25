@@ -1,0 +1,55 @@
+package dk.sea.mytunes.GUI;
+
+import dk.sea.mytunes.BE.Playlist;
+import dk.sea.mytunes.BE.Song;
+import dk.sea.mytunes.BLL.TunesManager;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
+import java.io.IOException;
+import java.util.ArrayList;
+
+public class TunesModel {
+    private TunesManager manager = new TunesManager();
+    private ObservableList<Playlist> playlist;
+    private ObservableList<Song> allSongs;
+
+    public TunesModel() throws Exception {
+    }
+
+    public ObservableList<Playlist> getPlaylist() {
+        return playlist;
+    }
+
+    public ObservableList<Song> getAllSongs() {
+        return allSongs;
+    }
+
+    public ObservableList<Song> getPlaylistSongs(Playlist pl) {
+        ObservableList<Song> songs = FXCollections.observableArrayList();
+        for (Integer i : pl.getSongs()) {
+            for (Song s : allSongs) {
+                if (s.getID() == i) {
+                    songs.add(s);
+                }
+            }
+        }
+        return songs;
+    }
+
+    public void savechange(Object obj, String change) throws Exception {
+        manager.savechange(obj, change);
+        }
+
+
+    public void reloadInfo(boolean play, boolean song) throws Exception {
+        if (play) {playlist = FXCollections.observableArrayList(manager.getPlaylist()); }
+        if (song) {allSongs = FXCollections.observableArrayList(manager.getSongs()); }
+    }
+
+
+    public void initialize() throws Exception {
+        reloadInfo(true, true);
+
+    }
+}
