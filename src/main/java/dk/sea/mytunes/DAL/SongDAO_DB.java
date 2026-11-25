@@ -95,7 +95,7 @@ public class SongDAO_DB implements MyTunesDataAccess {
     try (Connection conn = connector.getConnection();
          PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS) ) {
       int id;
-      DBHelper.setupPreparedStatement(stmt, song);
+      DBHelper.Songs.setupPreparedStatement(stmt, song);
       stmt.executeUpdate();
 
       try (ResultSet rs = stmt.getGeneratedKeys()) {
@@ -119,6 +119,8 @@ public class SongDAO_DB implements MyTunesDataAccess {
          PreparedStatement stmt = conn.prepareStatement(sqlUP)) {
       DBHelper.Songs.setupPreparedStatement(stmt, song);
       stmt.setInt(7, song.getID());
+      stmt.executeUpdate();
+      
     } catch (SQLException e) {
       throw new RuntimeException("somehow, could not insert anything", e);
     }
