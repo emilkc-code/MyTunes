@@ -50,7 +50,7 @@ public class EditSongViewController {
     String album  = albumComboBox.getPromptText();
     String genre  = genreComboBox.getPromptText();
 
-    Song song = new Song(-1, title, artist, genre, -1, "");
+    Song song = new Song(-1, title, artist, album, genre, -1, "");
     //if (BLL.isValid(song)) {
     //  saveSong();
       Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

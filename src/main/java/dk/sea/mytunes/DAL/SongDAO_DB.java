@@ -33,11 +33,12 @@ public class SongDAO_DB implements MyTunesDataAccess {
                 int id = rs.getInt("ID");
                 String title = rs.getString("title");
                 String artist = rs.getString("artist");
-                String category = rs.getString("category");
+                String album = rs.getString("album");
+                String genre = rs.getString("genre");
                 int timeS = rs.getInt("time");
                 String filePath = rs.getString("filePath");
 
-                Song song = new Song(id, title, artist, category, timeS, filePath);
+                Song song = new Song(id, title, artist, album, genre, timeS, filePath);
                 allSongs.add(song);
             }
         }
@@ -90,16 +91,17 @@ public class SongDAO_DB implements MyTunesDataAccess {
 
     @Override
     public Song createSong(Song song) throws Exception {
-        String sql = "INSERT INTO Song (title, artist, category, time, filePath) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO Song (title, artist, album, genre, time, filePath) VALUES (?, ?, ?, ?, ?, ?)";
         Song newSong;
         try (Connection conn = connector.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS) ) {
             int id;
             stmt.setString(1, song.getTitle());
             stmt.setString(2, song.getArtist());
-            stmt.setString(3, song.getCategory());
-            stmt.setInt(4, song.getTime());
-            stmt.setString(5, song.getPath());
+            stmt.setString(3, song.getAlbum());
+            stmt.setString(4, song.getGenre());
+            stmt.setInt(5, song.getTime());
+            stmt.setString(6, song.getPath());
             stmt.executeUpdate();
 
             try (ResultSet rs = stmt.getGeneratedKeys()) {
@@ -109,7 +111,7 @@ public class SongDAO_DB implements MyTunesDataAccess {
                     throw new SQLException("could not get keys, song creation failed :(");
                 }
             }
-            newSong = new Song(id, song.getTitle(), song.getArtist(), song.getCategory(), song.getTime(), song.getPath());
+            newSong = new Song(id, song.getTitle(), song.getArtist(), song.getAlbum(), song.getGenre(), song.getTime(), song.getPath());
 
             return newSong;
 
@@ -199,17 +201,18 @@ public class SongDAO_DB implements MyTunesDataAccess {
 
     @Override
     public Song updateSong(Song song) throws Exception{
-        String sqlUP = "UPDATE Song SET title = ?, artist = ?, category = ?, time = ?, filePath = ? WHERE ID = ?";
+        String sqlUP = "UPDATE Song SET title = ?, artist = ?, album = ?, genre = ?, time = ?, filePath = ? WHERE ID = ?";
         try (Connection conn = connector.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sqlUP)) {
             stmt.setString(1, song.getTitle());
-            stmt.setString(2, song.getArtist());
-            stmt.setString(3, song.getCategory());
-            stmt.setInt(4, song.getTime());
-            stmt.setString(5,song.getPath());
-            stmt.setInt(6, song.getID());
+            stmt.setString(2, song.getArtist());;
+            stmt.setString(3, song.getAlbum());
+            stmt.setString(4, song.getGenre());
+            stmt.setInt(5, song.getTime());
+            stmt.setString(6,song.getPath());
+            stmt.setInt(7, song.getID());
         } catch (SQLException e) {
-            throw new RuntimeException("somehow, could not insert anything");
+            throw new RuntimeException("somehow, could not insert anything", e);
         }
 
         return song;
@@ -217,43 +220,29 @@ public class SongDAO_DB implements MyTunesDataAccess {
 
     @Override
     public void deleteSong(Song song) throws Exception{
-        // Remove relations
-        String sqlR = "DELETE FROM SongPlaylistJoin WHERE SongID = ?;";
-        String sqlS = "DELETE FROM Song WHERE ID = ?;";
+        method1("Song", song.getID());
+    }
 
-        for(int i = 0; i < 2; i++) {
-            String sql = sqlS;
-            if (i == 0) { sql = sqlR;}
-            try (Connection conn = connector.getConnection();
-                 PreparedStatement stmt = conn.prepareStatement(sql)) {
-                stmt.setInt(1, song.getID());
-                System.out.println("Inserted ID: " + song.getID());
-                stmt.executeUpdate();
-            } catch (SQLException e) {
-                throw new RuntimeException("somehow, could not remove anything");
-            }
-        }
-    } // Finito
     @Override
     public void deletePlaylist(Playlist playlist) throws Exception{
-        // Remove relations
-        String sqlR = "DELETE FROM SongPlaylistJoin WHERE PlaylistID = ?;";
-        String sqlP = "DELETE FROM Playlist WHERE ID = ?;";
+        method1("Playlist", playlist.getID());
+    }
+
+    private void method1(String text, int id) {// Remove relations
+        String sqlR = "DELETE FROM SongPlaylistJoin WHERE " + text + "ID = ?;";
+        String sqlP = "DELETE FROM " + text + " WHERE ID = ?;";
 
         for(int i = 0; i < 2; i++) {
             String sql = sqlP;
             if (i == 0) { sql = sqlR;}
             try (Connection conn = connector.getConnection();
                  PreparedStatement stmt = conn.prepareStatement(sql)) {
-                stmt.setInt(1, playlist.getID());
-                System.out.println("Inserted ID: " + playlist.getID());
+                stmt.setInt(1, id);
+                System.out.println("Inserted ID: " + id);
                 stmt.executeUpdate();
             } catch (SQLException e) {
-                throw new RuntimeException("somehow, could not remove anything");
+                throw new RuntimeException("somehow, could not remove anything", e);
             }
         }
-
-
-    } //Finito
-
+    }
 }
