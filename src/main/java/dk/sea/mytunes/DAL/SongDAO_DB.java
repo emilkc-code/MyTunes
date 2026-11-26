@@ -92,23 +92,17 @@ public class SongDAO_DB implements MyTunesDataAccess {
     Song newSong;
     
     try (Connection conn = connector.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS) ) {
+         PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS) ) {
       int id;
-      DBHelper.Songs.setupPreparedStatement(stmt, song);
-      stmt.executeUpdate();
-
-      try (ResultSet rs = stmt.getGeneratedKeys()) {
-        if (rs.next()) {
-          id = rs.getInt(1);
-        } else {
-          throw new SQLException("could not get keys, song creation failed :(");
-        }
-      }
+      DBHelper.Songs.setupPreparedStatement(ps, song);
+      ps.executeUpdate();
+      
+      id = DBHelper.extractGeneratedID(ps);
       newSong = new Song(id, song.getTitle(), song.getArtist(), song.getAlbum(), song.getGenre(), song.getTime(), song.getPath());
       
       return newSong;
     }
-  } // Finito
+  }
 
   @Override
   public Song updateSong(Song song) throws Exception{
@@ -130,9 +124,15 @@ public class SongDAO_DB implements MyTunesDataAccess {
   @Override
   public Playlist createPlaylist(Playlist playlist) throws Exception {
     Playlist newPlaylist;
+    String sqlP = "INSERT INTO Playlist (Name) VALUES (?)";
     
-    try (Connection conn = connector.getConnection()) {
-      int id = DBHelper.Playlists.insertAndGetKeys(conn, playlist);
+    try (Connection conn = connector.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sqlP, Statement.RETURN_GENERATED_KEYS))
+    {
+      ps.setString(1, playlist.getName());
+      ps.executeUpdate();
+      DBHelper.Playlists.insertName(conn, playlist);
+      int id = DBHelper.extractGeneratedID(ps);
       newPlaylist = new Playlist(id, playlist.getName());
       DBHelper.Playlists.insertRelations(conn, playlist, newPlaylist, id);
     } catch (SQLException ex) {
@@ -142,17 +142,25 @@ public class SongDAO_DB implements MyTunesDataAccess {
     
     return newPlaylist;
   }
-
+  
   @Override
-  public Playlist updatePlayList(Playlist playlist) throws Exception{
-    try (Connection connection = connector.getConnection();) {
-      DBHelper.Playlists.wipeRelations(playlist, connection);
-      DBHelper.Playlists.insertSong(playlist, connection);
-      DBHelper.Playlists.updateName(playlist, connection);
+  public void updatePlaylist(Playlist playlist) throws Exception {
+    try (Connection connection = connector.getConnection()) {
+      connection.setAutoCommit(false);
+      try {
+        DBHelper.Playlists.wipeRelations(playlist, connection);
+        DBHelper.Playlists.insertSong(playlist, connection);
+        DBHelper.Playlists.updateName(playlist, connection);
+        connection.commit();
+      } catch (Exception e) {
+        connection.rollback();
+        throw e;
+      } finally {
+        connection.setAutoCommit(true);
+      }
     } catch (SQLException e) {
-      throw new RuntimeException("somehow, could not remove anything");
+      throw new RuntimeException("Failed to update playlist " + playlist.getID(), e);
     }
-    return null;
   }
   
   @Override

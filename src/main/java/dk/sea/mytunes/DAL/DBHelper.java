@@ -30,24 +30,13 @@ public class DBHelper {
   }
   
   public static class Playlists {
-    public static int insertAndGetKeys(Connection conn, Playlist playlist) throws Exception {
+    public static void insertName(Connection conn, Playlist playlist) throws Exception {
       String sqlP = "INSERT INTO Playlist (Name) VALUES (?)";
-      int id;
       
       try (PreparedStatement stmt = conn.prepareStatement(sqlP, Statement.RETURN_GENERATED_KEYS)) {
         stmt.setString(1, playlist.getName());
         stmt.executeUpdate();
-        
-        try (ResultSet rs = stmt.getGeneratedKeys()) {
-          if (rs.next()) {
-            id = rs.getInt(1);
-          } else {
-            throw new SQLException("could not get keys, playlist creation failed :(");
-          }
-        }
       }
-      
-      return id;
     }
     
     public static void insertRelations(Connection conn, Playlist playlist, Playlist newPlaylist, int id) throws Exception {
@@ -63,7 +52,7 @@ public class DBHelper {
       }
     }
     
-    public static void wipeRelations(Playlist playlist, Connection connection) throws Exception{
+    public static void wipeRelations(Playlist playlist, Connection connection) {
       String sqlR = "DELETE FROM SongPlaylistJoin WHERE PlaylistID = ?;";
       
       try (PreparedStatement stmt = connection.prepareStatement(sqlR)) {
@@ -74,7 +63,7 @@ public class DBHelper {
       }
     }
     
-    public static void insertSong(Playlist playlist, Connection connection) throws Exception {
+    public static void insertSong(Playlist playlist, Connection connection) {
       String sqlSPJ = "INSERT INTO SongPlaylistJoin (PlaylistID, SongID) VALUES (?, ?)";
       
       try (PreparedStatement stmt = connection.prepareStatement(sqlSPJ)) {
@@ -88,7 +77,7 @@ public class DBHelper {
       }
     }
     
-    public static void updateName(Playlist playlist, Connection connection) throws Exception {
+    public static void updateName(Playlist playlist, Connection connection) {
       String sqlUP = "UPDATE Playlist SET Name = ? WHERE ID = ?";
       
       try (PreparedStatement stmt = connection.prepareStatement(sqlUP)) {
@@ -100,22 +89,41 @@ public class DBHelper {
       }
     }
   }
-
-  public static void delete(String text, int id) {// Remove relations
-    String sqlR = "DELETE FROM SongPlaylistJoin WHERE " + text + "ID = ?;";
-    String sqlP = "DELETE FROM " + text + " WHERE ID = ?;";
-
-    for(int i = 0; i < 2; i++) {
-      String sql = sqlP;
-      if (i == 0) { sql = sqlR;}
-      try (Connection conn = connector.getConnection();
-           PreparedStatement stmt = conn.prepareStatement(sql)) {
-        stmt.setInt(1, id);
-        System.out.println("Inserted ID: " + id);
-        stmt.executeUpdate();
-      } catch (SQLException e) {
-        throw new RuntimeException("somehow, could not remove anything", e);
+  
+  public static int extractGeneratedID(PreparedStatement ps) throws SQLException {
+    try (ResultSet rs = ps.getGeneratedKeys()) {
+      if (rs.next()) {
+        return rs.getInt(1);
+      } else {
+        throw new SQLException("Couldn't find id for given statement.");
       }
+    }
+  }
+  
+  public static void delete(String entityName, int id) {
+    String deleteJoinSql = "DELETE FROM SongPlaylistJoin WHERE " + entityName + "ID = ?";
+    String deleteEntitySql = "DELETE FROM " + entityName + " WHERE ID = ?";
+    
+    try (Connection connection = connector.getConnection()) {
+      connection.setAutoCommit(false);
+      try {
+        try (PreparedStatement joinStmt = connection.prepareStatement(deleteJoinSql)) {
+          joinStmt.setInt(1, id);
+          joinStmt.executeUpdate();
+        }
+        try (PreparedStatement entityStmt = connection.prepareStatement(deleteEntitySql)) {
+          entityStmt.setInt(1, id);
+          entityStmt.executeUpdate();
+        }
+        connection.commit();
+      } catch (SQLException e) {
+        connection.rollback();
+        throw e;
+      } finally {
+        connection.setAutoCommit(true);
+      }
+    } catch (SQLException e) {
+      throw new RuntimeException("Failed to delete " + entityName + " with ID " + id, e);
     }
   }
 }

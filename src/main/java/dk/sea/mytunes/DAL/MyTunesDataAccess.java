@@ -18,7 +18,7 @@ public interface MyTunesDataAccess {
     Playlist createPlaylist(Playlist playlist) throws Exception;
 
 
-    Playlist updatePlayList(Playlist playlist) throws Exception;
+    void updatePlaylist(Playlist playlist) throws Exception;
     Song updateSong(Song song) throws Exception;
 
     void deleteSong(Song song) throws Exception;
