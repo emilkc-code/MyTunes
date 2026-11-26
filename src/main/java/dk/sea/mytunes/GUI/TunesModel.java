@@ -8,6 +8,7 @@ import javafx.collections.ObservableList;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 
 public class TunesModel {
     private TunesManager manager = new TunesManager();
@@ -31,6 +32,7 @@ public class TunesModel {
             for (Song s : allSongs) {
                 if (s.getID() == i) {
                     songs.add(s);
+                    break;
                 }
             }
         }
@@ -39,8 +41,15 @@ public class TunesModel {
 
     public void savechange(Object obj, String change) throws Exception {
         manager.savechange(obj, change);
-        }
+        if (obj.getClass().equals(Song.class)) {reloadInfo(false, true);}
+        if (obj.getClass().equals(Playlist.class)) {reloadInfo(true, false);}
 
+    }
+
+    public ObservableList<Song> searchSong(String que) throws Exception {
+        List<Song> searchResults = manager.searchSongs(que);
+        return FXCollections.observableArrayList(searchResults);
+    }
 
     public void reloadInfo(boolean play, boolean song) throws Exception {
         if (play) {playlist = FXCollections.observableArrayList(manager.getPlaylist()); }

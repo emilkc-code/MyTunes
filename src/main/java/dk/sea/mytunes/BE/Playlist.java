@@ -1,6 +1,7 @@
 package dk.sea.mytunes.BE;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Playlist {
@@ -34,13 +35,21 @@ public class Playlist {
     }
 
     public void addSong(int id) {
-        songIDs.add(id);
+        songIDs.addFirst(id);
     }
 
     public void removeSong(int id) {songIDs.remove(id);}
+
+    public void moveSong(boolean up, int id) {
+        if (up) {Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)-1);}
+        if (!up) {Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)+1);}
+
+    }
+
 
     @Override
     public String toString() {
         return name;
     }
+
 }

@@ -155,7 +155,7 @@
                                     </HBox>
                                     <HBox alignment="CENTER_RIGHT" prefWidth="200.0" spacing="10.0" HBox.hgrow="ALWAYS">
                                        <children>
-                                          <TextField maxHeight="42.0" minHeight="42.0" promptText="Filter by title or artist..." HBox.hgrow="ALWAYS">
+                                          <TextField fx:id="filtertxt" maxHeight="42.0" minHeight="42.0" promptText="Filter by title or artist..." HBox.hgrow="ALWAYS">
                                              <font>
                                                 <Font size="16.0" />
                                              </font>

@@ -2,6 +2,7 @@ package dk.sea.mytunes.BLL;
 
 import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
+import dk.sea.mytunes.BLL.utillities.SongSearcher;
 import dk.sea.mytunes.DAL.MyTunesDataAccess;
 import dk.sea.mytunes.DAL.SongDAO_DB;
 
@@ -11,7 +12,7 @@ import java.util.Map;
 
 public class TunesManager {
     MyTunesDataAccess dao = new SongDAO_DB();
-
+    SongSearcher sSearcher = new SongSearcher();
     public TunesManager() throws IOException {
     }
 
@@ -49,5 +50,11 @@ public class TunesManager {
                 else {dao.deletePlaylist((Playlist) obj);}
                 break;
         }
+    }
+
+    public List<Song> searchSongs(String que) throws Exception {
+        List<Song> allSongs = getSongs();
+        List<Song> searchResult = sSearcher.search(allSongs, que);
+        return searchResult;
     }
 }
