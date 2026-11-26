@@ -8,20 +8,20 @@ import java.util.Map;
 
 public interface MyTunesDataAccess {
 
-    List<Song> getAllSongs();
+    List<Song> getAllSongs() throws Exception;
 
-    List<Playlist> getAllPlaylists();
+    List<Playlist> getAllPlaylists() throws Exception;
 
-    Map<Integer, List<Integer>> getAllRelation();
+    Map<Integer, List<Integer>> getAllRelation() throws Exception;
 
-    void createSong(Song newSong);
-    void createPlaylist(Playlist playlist);
+    Song createSong(Song newSong) throws Exception;
+    Playlist createPlaylist(Playlist playlist) throws Exception;
 
 
-    void updatePlaylist(Playlist playlist);
-    void updateSong(Song song);
+    void updatePlaylist(Playlist playlist) throws Exception;
+    Song updateSong(Song song) throws Exception;
 
-    void deleteSong(Song song);
-    void deletePlaylist(Playlist playlist);
+    void deleteSong(Song song) throws Exception;
+    void deletePlaylist(Playlist playlist) throws Exception;
 
 }

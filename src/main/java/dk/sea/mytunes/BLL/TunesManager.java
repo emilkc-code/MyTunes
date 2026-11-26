@@ -8,7 +8,6 @@ import dk.sea.mytunes.DAL.SongDAO_DB;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Map;
 
 public class TunesManager {
     MyTunesDataAccess dao = new SongDAO_DB();
@@ -43,7 +42,7 @@ public class TunesManager {
                 break;
             case "update":
                 if (obj.getClass().equals(Song.class)) {dao.updateSong((Song) obj);}
-                else {dao.updatePlayList((Playlist) obj);}
+                else {dao.updatePlaylist((Playlist) obj);}
                 break;
             case "delete":
                 if (obj.getClass().equals(Song.class)) {dao.deleteSong((Song) obj);}
