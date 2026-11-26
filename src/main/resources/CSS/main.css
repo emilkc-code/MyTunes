@@ -33,12 +33,34 @@
     -fx-border-width: 0 0 2 0;
 }
 
-.table-cell {
-    -fx-text-alignment: CENTER_LEFT;
+.table-view .table-row-cell {
+    -tablerow-color: rgb(28, 32, 40);
+    -fx-background-color: -tablerow-color;
+    transition: -fx-background-color 0.05s;
 }
 
-.table-cell.right-align {
-    -fx-text-alignment: CENTER_RIGHT;
+.table-view .table-row-cell:hover {
+    -fx-background-color: derive(-tablerow-color, 15%);
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: derive(-tablerow-color, 30%);
+}
+
+.table-view .table-row-cell .table-cell {
+    -fx-text-fill: rgb(208, 210, 217);
+    -fx-font-size: 16;
+}
+
+.table-view .table-row-cell .table-cell {
+    -fx-padding: 0, 0, 0, 10;
+}
+.table-view .table-row-cell .table-cell.right-padding {
+    -fx-padding: 0, 10, 0, 0;
+}
+
+.table-view .table-row-cell .table-cell.right-align {
+    -fx-alignment: CENTER_RIGHT;
 }
 
 .list-view {
