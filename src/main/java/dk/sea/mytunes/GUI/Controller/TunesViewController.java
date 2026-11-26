@@ -8,10 +8,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -69,6 +66,9 @@ public class TunesViewController {
   private TableView<Song> asTV;
   @FXML
   private TableColumn<Song, String> asTitleCol, asArtistCol, asAlbumCol, asGenreCol, asTimeCol;
+  @FXML
+  private TextField filtertxt;
+  private Playlist activePL;
 
   @FXML
   protected void onEditSong(ActionEvent actionEvent) throws IOException {
@@ -122,46 +122,58 @@ public class TunesViewController {
   }
 
   @FXML
-  protected void onFilterButton(ActionEvent actionEvent) throws IOException {
-    System.out.println("Apply Filter");
-  }
+  protected void onFilterButton(ActionEvent actionEvent) throws Exception {
+    asTV.setItems(model.searchSong(filtertxt.getText()));
+  } //Finito
 
   @FXML
-  protected void onDeletePlaylistButton(ActionEvent actionEvent) throws IOException {
-    System.out.println("Delete Playlist");
-  }
+  protected void onDeletePlaylistButton(ActionEvent actionEvent) throws Exception {
+    saveLoader(playlistTV.getSelectionModel().getSelectedItem(), "delete");
+  } // Finito
 
   @FXML
-  protected void onDeleteSongButton(ActionEvent actionEvent) throws IOException {
-    System.out.println("Delete Song");
-  }
+  protected void onDeleteSongButton(ActionEvent actionEvent) throws Exception {
+    saveLoader(asTV.getSelectionModel().getSelectedItem(), "delete");
+  } // Finito
 
   @FXML
-  protected void onRemoveSongButton(ActionEvent actionEvent) throws IOException {
-    System.out.println("Remove Song");
-  }
+  protected void onRemoveSongButton(ActionEvent actionEvent) throws Exception {
+    activePL.removeSong(sipLV.getSelectionModel().getSelectedItem().getID());
+    saveLoader(activePL, "update");
+  } // Finito
 
   @FXML
-  protected void onAddSongButton(ActionEvent actionEvent) throws IOException {
-    System.out.println("Add Song");
-  }
+  protected void onAddSongButton(ActionEvent actionEvent) throws Exception {
+    // Add selected id -> active playlist
+    activePL.addSong(asTV.getSelectionModel().getSelectedItem().getID());
+    saveLoader(activePL, "update");
+  } // Finito
 
   @FXML
-  protected void onMoveSongUpButton(ActionEvent actionEvent) throws IOException {
-    System.out.println("Move Song Up");
-  }
+  protected void onMoveSongUpButton(ActionEvent actionEvent) throws Exception {
+    activePL.moveSong(true, sipLV.getSelectionModel().getSelectedItem().getID());
+    saveLoader(activePL, "update");
+  } // Finito
 
   @FXML
-  protected void onMoveSongDownButton(ActionEvent actionEvent) throws IOException {
-    System.out.println("Move Song Down");
-  }
+  protected void onMoveSongDownButton(ActionEvent actionEvent) throws Exception {
+    activePL.moveSong(false, sipLV.getSelectionModel().getSelectedItem().getID());
+    saveLoader(activePL, "update");
+  } // Finito
 
   public void loadPlaylistSongs(Playlist pl) {
     sipLV.setItems(model.getPlaylistSongs(pl));
   }
 
-  public void initialize() throws Exception {
+  public void saveLoader(Object obj, String change) throws Exception {
+    model.savechange(obj, change);
+    if (obj.getClass().equals(Song.class)) {asTV.setItems(model.getAllSongs());}
+    if (obj.getClass().equals(Playlist.class)) {playlistTV.setItems(model.getPlaylist()); sipLV.setItems(model.getPlaylistSongs(activePL));}
 
+  }
+
+  public void initialize() throws Exception {
+    // loads info
     model.initialize();
     //playlist
     nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -179,8 +191,8 @@ public class TunesViewController {
 
     //Listener
     playlistTV.setOnMouseClicked(event -> {
-      Playlist selectedpl = playlistTV.getSelectionModel().getSelectedItem();
-      loadPlaylistSongs(selectedpl);
+      activePL = playlistTV.getSelectionModel().getSelectedItem();
+      loadPlaylistSongs(activePL);
         /*try {
             model.reloadInfo(true, false);
         } catch (Exception e) {
