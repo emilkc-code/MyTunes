@@ -16,8 +16,6 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Consumer;
 
 public class TunesViewController {
@@ -28,7 +26,6 @@ public class TunesViewController {
     public String title;
     public int width;
     public int height;
-    
     
     private <C> void setupScene(ActionEvent actionEvent, Consumer<C> configurator) throws IOException {
       FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(view));
@@ -54,23 +51,24 @@ public class TunesViewController {
       stage.showAndWait();
     }
   }
-  private TunesModel model = new TunesModel();
+  
+  private final TunesModel model = new TunesModel();
 
   @FXML
-  private TableView<Playlist> playlistTV;
+  private TableView<Playlist> playlistTableView;
   @FXML
-  private TableColumn<Playlist, String> nameCol;
+  private TableColumn<Playlist, String> nameColumn;
   @FXML
-  private ListView<Song> sipLV;
+  private ListView<Song> songInPlaylistListView;
   @FXML
-  private TableView<Song> asTV;
+  private TableView<Song> allSongsTableView;
   @FXML
-  private TableColumn<Song, String> asTitleCol, asArtistCol, asAlbumCol, asGenreCol, asTimeCol;
+  private TableColumn<Song, String> allSongsTitleColumn, allSongsArtistColumn, allSongsAlbumColumn, allSongsGenreColumn, allSongsTimeColumn;
   @FXML
-  private TextField filtertxt;
+  private TextField filterTextField;
   @FXML
-  private Button filterBtn;
-  private Playlist activePL;
+  private Button filterButton;
+  private Playlist activePlaylist;
   private boolean filterActive = false;
 
   @FXML
@@ -87,7 +85,7 @@ public class TunesViewController {
     sceneLoader.height = 478;
 
     sceneLoader.setupScene(actionEvent,
-                          (EditSongViewController controller) -> controller.setIsEditing(isEditing)
+                           (EditSongViewController controller) -> controller.setIsEditing(isEditing)
     );
   }
 
@@ -105,7 +103,7 @@ public class TunesViewController {
     sceneLoader.height = 210;
 
     sceneLoader.setupScene(actionEvent,
-                          (EditPlaylistViewController controller) -> controller.setIsEditing(isEditing)
+                           (EditPlaylistViewController controller) -> controller.setIsEditing(isEditing)
     );
   }
 
@@ -128,71 +126,73 @@ public class TunesViewController {
   protected void onFilterButton(ActionEvent actionEvent) throws Exception {
     if (filterActive) {
       filterActive = false;
-      asTV.setItems(model.getAllSongs());
+      allSongsTableView.setItems(model.getAllSongs());
       updateFilterButton();
     }
     else {
       filterActive = true;
-      asTV.setItems(model.searchSong(filtertxt.getText()));
+      allSongsTableView.setItems(model.searchSong(filterTextField.getText()));
       updateFilterButton();
     }
   }
   
   private void updateFilterButton() {
-    ObservableList<String> classes = filterBtn.getStyleClass();
+    ObservableList<String> classes = filterButton.getStyleClass();
     if (filterActive) {
-      filterBtn.setText("Filter");
+      filterButton.setText("Filter");
       classes.remove("clear-button");
-      filterBtn.setText("Filter");
+      filterButton.setText("Filter");
     } else {
-      filterBtn.setText("Clear");
+      filterButton.setText("Clear");
       classes.remove("clear-button");
     }
   }
 
   @FXML
   protected void onDeletePlaylistButton(ActionEvent actionEvent) throws Exception {
-    saveLoader(playlistTV.getSelectionModel().getSelectedItem(), "delete");
+    saveLoader(playlistTableView.getSelectionModel().getSelectedItem(), "delete");
   } // Finito
 
   @FXML
   protected void onDeleteSongButton(ActionEvent actionEvent) throws Exception {
-    saveLoader(asTV.getSelectionModel().getSelectedItem(), "delete");
+    saveLoader(allSongsTableView.getSelectionModel().getSelectedItem(), "delete");
   } // Finito
 
   @FXML
   protected void onRemoveSongButton(ActionEvent actionEvent) throws Exception {
-    activePL.removeSong(sipLV.getSelectionModel().getSelectedItem().getID());
-    saveLoader(activePL, "update");
+    activePlaylist.removeSong(songInPlaylistListView.getSelectionModel().getSelectedItem().getID());
+    saveLoader(activePlaylist, "update");
   } // Finito
 
   @FXML
   protected void onAddSongButton(ActionEvent actionEvent) throws Exception {
     // Add selected id -> active playlist
-    activePL.addSong(asTV.getSelectionModel().getSelectedItem().getID());
-    saveLoader(activePL, "update");
+    activePlaylist.addSong(allSongsTableView.getSelectionModel().getSelectedItem().getID());
+    saveLoader(activePlaylist, "update");
   } // Finito
 
   @FXML
   protected void onMoveSongUpButton(ActionEvent actionEvent) throws Exception {
-    activePL.moveSong(true, sipLV.getSelectionModel().getSelectedItem().getID());
-    saveLoader(activePL, "update");
+    activePlaylist.moveSong(true, songInPlaylistListView.getSelectionModel().getSelectedItem().getID());
+    saveLoader(activePlaylist, "update");
   } // Finito
 
   @FXML
   protected void onMoveSongDownButton(ActionEvent actionEvent) throws Exception {
-    activePL.moveSong(false, sipLV.getSelectionModel().getSelectedItem().getID());
-    saveLoader(activePL, "update");
+    activePlaylist.moveSong(false, songInPlaylistListView.getSelectionModel().getSelectedItem().getID());
+    saveLoader(activePlaylist, "update");
   } // Finito
 
   public void loadPlaylistSongs(Playlist pl) {
-    sipLV.setItems(model.getPlaylistSongs(pl));
+    songInPlaylistListView.setItems(model.getPlaylistSongs(pl));
   }
 
   public void saveLoader(Object obj, String change) throws Exception {
     model.savechange(obj, change);
-    if (obj.getClass().equals(Song.class)) {asTV.setItems(model.getAllSongs());}
-    if (obj.getClass().equals(Playlist.class)) {playlistTV.setItems(model.getPlaylist()); sipLV.setItems(model.getPlaylistSongs(activePL));}
+    if (obj.getClass().equals(Song.class)) {
+      allSongsTableView.setItems(model.getAllSongs());}
+    if (obj.getClass().equals(Playlist.class)) {
+      playlistTableView.setItems(model.getPlaylist()); songInPlaylistListView.setItems(model.getPlaylistSongs(activePlaylist));}
 
   }
 
@@ -205,9 +205,9 @@ public class TunesViewController {
   }
   
   private void addPlaylistTableViewListener() {
-    playlistTV.setOnMouseClicked(event -> {
-      activePL = playlistTV.getSelectionModel().getSelectedItem();
-      loadPlaylistSongs(activePL);
+    playlistTableView.setOnMouseClicked(event -> {
+      activePlaylist = playlistTableView.getSelectionModel().getSelectedItem();
+      loadPlaylistSongs(activePlaylist);
         /*try {
             model.reloadInfo(true, false);
         } catch (Exception e) {
@@ -217,16 +217,16 @@ public class TunesViewController {
   }
   
   private void setupPlaylistTableView() {
-    nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
-    playlistTV.setItems(model.getPlaylist());
+    nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+    playlistTableView.setItems(model.getPlaylist());
   }
   
   private void setupSongTableView() {
-    asTitleCol.setCellValueFactory(new PropertyValueFactory<>("title"));
-    asArtistCol.setCellValueFactory(new PropertyValueFactory<>("artist"));
-    asAlbumCol.setCellValueFactory(new PropertyValueFactory<>("album"));
-    asGenreCol.setCellValueFactory(new PropertyValueFactory<>("genre"));
-    asTimeCol.setCellValueFactory(new PropertyValueFactory<>("time"));
-    asTV.setItems(model.getAllSongs());
+    allSongsTitleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
+    allSongsArtistColumn.setCellValueFactory(new PropertyValueFactory<>("artist"));
+    allSongsAlbumColumn.setCellValueFactory(new PropertyValueFactory<>("album"));
+    allSongsGenreColumn.setCellValueFactory(new PropertyValueFactory<>("genre"));
+    allSongsTimeColumn.setCellValueFactory(new PropertyValueFactory<>("time"));
+    allSongsTableView.setItems(model.getAllSongs());
   }
 }
