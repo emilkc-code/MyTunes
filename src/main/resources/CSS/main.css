@@ -111,7 +111,7 @@
 }
 
 .clear-button {
-    -btn-color: rgb(244 13 47);
+    -btn-color: rgb(190, 33, 83);
     -fx-background-color: -btn-color;
     -fx-text-fill: rgb(8, 20, 18);
 }
@@ -158,7 +158,7 @@
     -textfield-color: rgb(15, 16, 20);
     -fx-background-color: -textfield-color;
     transition: -fx-background-color 0.15s;
-    -fx-background-radius: 10;
+    -fx-background-radius: 10 0 0 10;
     -fx-border-color: rgb(33, 35, 41);
     -fx-border-radius: 10;
     -fx-border-width: 2;
@@ -175,13 +175,33 @@
     -fx-background-color: -combobox-color;
     transition: -fx-background-color 0.15s;
     -fx-background-radius: 10;
-    -fx-border-color: rgb(33, 35, 41);
-    -fx-border-radius: 10;
-    -fx-border-width: 2;
 }
 
 .combo-box:hover {
     -fx-background-color: derive(-combobox-color, 10%);
+}
+
+.combo-box .text-field {
+    -fx-border-width: 2 0 2 2;
+    -fx-border-radius: 10 0 0 10;
+}
+
+.combo-box .arrow-button {
+    -combobox-color: rgb(15, 16, 20);
+    -fx-background-color: -combobox-color;
+    -fx-background-radius: 0 10 10 0;
+    transition: -fx-background-color 0.15s;
+    -fx-border-color: rgb(33, 35, 41);
+    -fx-border-width: 2 2 2 0;
+    -fx-border-radius: 0 10 10 0;
+}
+
+.combo-box .arrow-button:hover {
+    -fx-background-color: derive(-combobox-color, 10%);
+}
+
+.combo-box .arrow-button .arrow {
+    -fx-background-color: rgb(150, 155, 165);
 }
 
 .shadow1 {

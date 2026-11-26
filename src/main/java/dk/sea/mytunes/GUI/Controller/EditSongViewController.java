@@ -25,7 +25,7 @@ public class EditSongViewController {
   private ComboBox albumComboBox;
   @FXML
   private ComboBox genreComboBox;
-
+  
   public void setIsEditing(boolean isEditing) {
     if (isEditing) {
       modeLabel.setText("Edit song");
@@ -34,15 +34,13 @@ public class EditSongViewController {
       modeLabel.setText("New song");
     }
   }
-
+  
   @FXML
   protected void onCancelButton(ActionEvent event) {
     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
     stage.close();
   }
-
-
-
+  
   @FXML
   protected void onSaveButton(ActionEvent event) {
     String title  = titleTextField.getText();

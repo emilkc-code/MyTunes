@@ -48,7 +48,7 @@
                   </Label>
                   <AnchorPane maxHeight="45.0" minHeight="45.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <ComboBox fx:id="artistComboBox" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                        <ComboBox fx:id="artistComboBox" editable="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                      </children>
                   </AnchorPane>
                </children>
@@ -65,7 +65,7 @@
                   </Label>
                   <AnchorPane maxHeight="45.0" minHeight="45.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <ComboBox fx:id="albumComboBox" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                        <ComboBox fx:id="albumComboBox" editable="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                      </children>
                   </AnchorPane>
                </children>
@@ -82,7 +82,7 @@
                   </Label>
                   <AnchorPane maxHeight="45.0" minHeight="45.0" HBox.hgrow="ALWAYS">
                      <children>
-                        <ComboBox fx:id="genreComboBox" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                        <ComboBox fx:id="genreComboBox" editable="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
                      </children>
                   </AnchorPane>
                </children>
