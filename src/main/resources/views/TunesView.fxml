@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane minHeight="300.0" minWidth="700.0" prefHeight="720.0" prefWidth="1080.0" stylesheets="@../CSS/main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.sea.mytunes.GUI.Controller.TunesViewController">
+<AnchorPane minHeight="300.0" minWidth="700.0" prefHeight="720.0" prefWidth="1080.0" stylesheets="@../CSS/main.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.sea.mytunes.GUI.Controller.TunesViewController">
    <children>
       <VBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -52,7 +52,7 @@
                                        <styleClass>
                                           <String fx:value="shadow2" />
                                           <String fx:value="media-button" />
-                                          <String fx:value="green-button" />
+                                          <String fx:value="alt-button" />
                                        </styleClass>
                                     </Button>
                                     <Button maxHeight="40.0" maxWidth="40.0" minHeight="40.0" minWidth="40.0" mnemonicParsing="false" onAction="#onSkipForwardButton" text="⏭">
@@ -169,7 +169,7 @@
                                              </padding>
                                              <styleClass>
                                                 <String fx:value="shadow2" />
-                                                <String fx:value="green-button" />
+                                                <String fx:value="alt-button" />
                                              </styleClass>
                                           </Button>
                                        </children>
@@ -302,11 +302,7 @@
                                     <Insets left="10.0" right="10.0" />
                                  </padding>
                               </HBox>
-                              <ListView fx:id="songInPlaylistListView" VBox.vgrow="ALWAYS">
-                                 <padding>
-                                    <Insets left="5.0" right="5.0" />
-                                 </padding>
-                              </ListView>
+                              <ListView fx:id="songInPlaylistListView" VBox.vgrow="ALWAYS" />
                               <HBox prefHeight="0.0" prefWidth="0.0" styleClass="divider" />
                               <HBox alignment="CENTER_LEFT" maxHeight="35.0" minHeight="35.0" spacing="5.0">
                                  <children>

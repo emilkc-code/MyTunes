@@ -139,12 +139,12 @@ public class TunesViewController {
   private void updateFilterButton() {
     ObservableList<String> classes = filterButton.getStyleClass();
     if (filterActive) {
-      filterButton.setText("Filter");
-      classes.remove("clear-button");
-      filterButton.setText("Filter");
-    } else {
       filterButton.setText("Clear");
-      classes.remove("clear-button");
+      classes.add("alt2-button");
+    } else {
+      filterButton.setText("Filter");
+      classes.remove("alt2-button");
+      filterButton.setText("Filter");
     }
   }
 
@@ -207,10 +207,12 @@ public class TunesViewController {
   private void addPlaylistTableViewListener() {
     playlistTableView.setOnMouseClicked(event -> {
       activePlaylist = playlistTableView.getSelectionModel().getSelectedItem();
-      loadPlaylistSongs(activePlaylist);
+      if (activePlaylist != null) {
+        loadPlaylistSongs(activePlaylist);
+      }
         /*try {
             model.reloadInfo(true, false);
-        } catch (Exception e) {
+        } catch (ExceptgetSelectionModel().getSelectedItem();ion e) {
             throw new RuntimeException(e);
         }*/
     });

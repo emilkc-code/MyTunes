@@ -1,9 +1,28 @@
 .root {
-    -fx-background-color: rgb(23, 24, 28);
+    -custom-background:             rgb(23, 24, 28);
+    -custom-background-mediabar:    rgb(25, 26, 33);
+    -custom-background-textfield:   rgb(15, 16, 20);
+    -custom-backdrop:               rgb(28, 32, 40);
+    -custom-background-button:      rgb(39, 42, 50);
+    -custom-background-button-alt:  rgb(33, 190, 140);
+    -custom-text-button-delete:     rgb(230, 140, 150);
+    -custom-text-button-add:        rgb(33, 190, 140);
+    -custom-background-button-alt2: rgb(190, 33, 83);
+    -custom-slider-track:           rgb(43, 47, 55);
+    -custom-slider-thumb:           rgb(255, 255, 255);
+    -custom-border:                 rgb(33, 35, 41);
+    -custom-text:                   rgb(255, 255, 255);
+    -custom-text-alt:               rgb(208, 210, 217);
+    -custom-subtext:                rgb(150, 155, 165);
+    -custom-text-prompt:            rgb(77, 78, 81);
+    -custom-shadow:                 rgba(0, 0, 0, 0.8);
+
+    -fx-background-color: -custom-background;
 }
 
 .table-view {
     -fx-background-color: transparent;
+    -fx-padding: 0 3 0 3;
 }
 
 .table-view .column-header {
@@ -12,7 +31,7 @@
 
 .table-view .column-header .label {
     -fx-alignment: CENTER_LEFT;
-    -fx-text-fill: rgb(150, 155, 165);
+    -fx-text-fill: -custom-subtext;
 }
 
 .table-view .column-header.right-align .label {
@@ -29,42 +48,73 @@
 
 .table-view .column-header-background {
     -fx-background-color: transparent;
-    -fx-border-color: transparent transparent rgb(33, 35, 41) transparent;
+    -fx-border-color: transparent transparent -custom-border transparent;
     -fx-border-width: 0 0 2 0;
 }
 
 .table-view .table-row-cell {
-    -tablerow-color: rgb(28, 32, 40);
-    -fx-background-color: -tablerow-color;
+    -fx-background-color: -custom-backdrop;
     transition: -fx-background-color 0.05s;
+    -fx-gap-start-and-end: 0 20 0 20;
 }
 
 .table-view .table-row-cell:hover {
-    -fx-background-color: derive(-tablerow-color, 15%);
+    -fx-background-color: derive(-custom-backdrop, 15%);
 }
 
 .table-view .table-row-cell:selected {
-    -fx-background-color: derive(-tablerow-color, 30%);
+    -fx-background-color: derive(-custom-backdrop, 30%);
 }
 
 .table-view .table-row-cell .table-cell {
-    -fx-text-fill: rgb(208, 210, 217);
+    -fx-border-color: transparent;
+    -fx-text-fill: -custom-text-alt;
     -fx-font-size: 16;
+    -fx-pref-height: 35;
+    -fx-alignment: CENTER_LEFT;
 }
 
-.table-view .table-row-cell .table-cell {
-    -fx-padding: 0, 0, 0, 10;
+.table-view .table-row-cell .table-cell.left-padding {
+    -fx-padding: 0 0 0 10;
 }
 .table-view .table-row-cell .table-cell.right-padding {
-    -fx-padding: 0, 10, 0, 0;
+    -fx-padding: 0 10 0 0;
 }
 
 .table-view .table-row-cell .table-cell.right-align {
     -fx-alignment: CENTER_RIGHT;
 }
 
+.table-view .table-row-cell:empty:hover {
+    -fx-background-color: -custom-backdrop;
+}
+
+.table-view .scroll-bar {
+    -fx-background-color: transparent;
+}
+
 .list-view {
-    -fx-background-color: rgb(28, 32, 40);
+    -fx-background-color: -custom-backdrop;
+}
+
+.list-view .list-cell {
+    -fx-background-color: -custom-backdrop;
+    transition: -fx-background-color 0.05s;
+    -fx-text-fill: -custom-text;
+    -fx-font-size: 16;
+    -fx-pref-height: 35;
+}
+
+.list-view .list-cell:hover {
+    -fx-background-color: derive(-custom-backdrop, 15%);
+}
+
+.list-view .list-cell:selected {
+    -fx-background-color: derive(-custom-backdrop, 30%);
+}
+
+.list-view .list-cell:empty:hover {
+    -fx-background-color: -custom-backdrop;
 }
 
 .slider {
@@ -72,71 +122,76 @@
 }
 
 .slider .track {
-    -fx-background-color: rgb(43, 47, 55);
+    -fx-background-color: -custom-slider-track;
 }
 
 .slider .thumb {
-    -fx-background-color: rgb(255, 255, 255);
+    -fx-background-color: -custom-slider-thumb;
 }
 
 .button {
-    -btn-color: rgb(39, 42, 50);
-    -fx-background-color: -btn-color;
+    -fx-background-color: -custom-background-button;
     transition: -fx-background-color 0.15s;
-    -fx-text-fill: rgb(208, 210, 217);
+    -fx-text-fill: -custom-text-alt;
     -fx-background-radius: 10;
     -fx-cursor: HAND;
 }
 
 .button:hover {
-    -fx-background-color: derive(-btn-color, 15%);
+    -fx-background-color: derive(-custom-background-button, 15%);
 }
 
 .button:pressed {
-    -fx-background-color: derive(-btn-color, 30%);
+    -fx-background-color: derive(-custom-background-button, 30%);
 }
 
 .delete-button {
-    -fx-text-fill: rgb(230, 140, 150);
+    -fx-text-fill: -custom-text-button-delete;
 }
 
 .media-button {
     -fx-background-radius: 100;
 }
 
-.green-button {
-    -btn-color: rgb(33, 190, 140);
-    -fx-background-color: -btn-color;
-    -fx-text-fill: rgb(8, 20, 18);
+.alt-button {
+    -fx-background-color: -custom-background-button-alt;
+    -fx-text-fill: derive(-custom-background-button-alt, -90%);
 }
 
-.clear-button {
-    -btn-color: rgb(190, 33, 83);
-    -fx-background-color: -btn-color;
-    -fx-text-fill: rgb(8, 20, 18);
+.alt-button:hover {
+    -fx-background-color: derive(-custom-background-button-alt, 40%);
 }
 
-.green-button:hover {
-    -fx-background-color: derive(-btn-color, 40%);
+.alt-button:pressed {
+    -fx-background-color: derive(-custom-background-button-alt, 80%);
 }
 
-.green-button:pressed {
-    -fx-background-color: derive(-btn-color, 80%);
+.alt2-button {
+    -fx-background-color: -custom-background-button-alt2;
+    -fx-text-fill: derive(-custom-background-button-alt2, -90%);;
+}
+
+.alt2-button:hover {
+    -fx-background-color: derive(-custom-background-button-alt2, 40%);
+}
+
+.alt2-button:pressed {
+    -fx-background-color: derive(-custom-background-button-alt2, 80%);
 }
 
 .add-button {
-    -fx-text-fill: rgb(33, 190, 140);
+    -fx-text-fill: -custom-text-button-add;
 }
 
 .media-bar {
-    -fx-background-color: rgb(25, 26, 33);
-    -fx-border-color: rgb(33, 35, 41);
+    -fx-background-color: -custom-background-mediabar;
+    -fx-border-color: -custom-border;
     -fx-border-width: 2;
 }
 
 .media-tile {
-    -fx-background-color: rgb(28, 32, 40);
-    -fx-border-color: rgb(33, 35, 41);
+    -fx-background-color: -custom-backdrop;
+    -fx-border-color: -custom-border;
     -fx-border-width: 2;
     -fx-border-radius: 20;
     -fx-background-radius: 20;
@@ -147,38 +202,36 @@
 }
 
 .label {
-    -fx-text-fill: rgb(255, 255, 255);
+    -fx-text-fill: -custom-text;
 }
 
 .sub-text {
-    -fx-text-fill: rgb(150, 155, 165);
+    -fx-text-fill: -custom-subtext;
 }
 
 .text-field {
-    -textfield-color: rgb(15, 16, 20);
-    -fx-background-color: -textfield-color;
+    -fx-background-color: -custom-background-textfield;
     transition: -fx-background-color 0.15s;
     -fx-background-radius: 10 0 0 10;
-    -fx-border-color: rgb(33, 35, 41);
+    -fx-border-color: -custom-border;
     -fx-border-radius: 10;
     -fx-border-width: 2;
-    -fx-text-fill: rgb(255, 255, 255);
-    -fx-prompt-text-fill: rgb(77, 78, 81);
+    -fx-text-fill: -custom-text;
+    -fx-prompt-text-fill: -custom-text-prompt;
 }
 
 .text-field:hover {
-    -fx-background-color: derive(-textfield-color, 10%);
+    -fx-background-color: derive(-custom-background-textfield, 10%);
 }
 
 .combo-box {
-    -combobox-color: rgb(15, 16, 20);
-    -fx-background-color: -combobox-color;
+    -fx-background-color: -custom-background-textfield;
     transition: -fx-background-color 0.15s;
     -fx-background-radius: 10;
 }
 
 .combo-box:hover {
-    -fx-background-color: derive(-combobox-color, 10%);
+    -fx-background-color: derive(-custom-background-textfield, 10%);
 }
 
 .combo-box .text-field {
@@ -187,35 +240,34 @@
 }
 
 .combo-box .arrow-button {
-    -combobox-color: rgb(15, 16, 20);
-    -fx-background-color: -combobox-color;
+    -fx-background-color: -custom-background-textfield;
     -fx-background-radius: 0 10 10 0;
     transition: -fx-background-color 0.15s;
-    -fx-border-color: rgb(33, 35, 41);
+    -fx-border-color: -custom-border;
     -fx-border-width: 2 2 2 0;
     -fx-border-radius: 0 10 10 0;
 }
 
 .combo-box .arrow-button:hover {
-    -fx-background-color: derive(-combobox-color, 10%);
+    -fx-background-color: derive(-custom-background-textfield, 10%);
 }
 
 .combo-box .arrow-button .arrow {
-    -fx-background-color: rgb(150, 155, 165);
+    -fx-background-color: -custom-subtext;
 }
 
 .shadow1 {
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 10, 0, 2, 2);
+    -fx-effect: dropshadow(gaussian, -custom-shadow, 10, 0, 2, 2);
 }
 
 .shadow2 {
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 10, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, -custom-shadow, 10, 0, 0, 0);
 }
 
 .shadow3 {
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 30, 0, 0, 0);
+    -fx-effect: dropshadow(gaussian, -custom-shadow, 30, 0, 0, 0);
 }
 
 .divider {
-    -fx-border-color: rgb(33, 35, 41);
+    -fx-border-color: -custom-border;
 }
