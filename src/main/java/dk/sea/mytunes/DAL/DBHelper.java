@@ -53,21 +53,20 @@ public class DBHelper {
     public static void insertRelations(Connection conn, Playlist playlist, Playlist newPlaylist, int id) throws Exception {
       String sqlSPJ = "INSERT INTO SongPlaylistJoin (PlaylistID, SongID) VALUES (?, ?)";
       
-      try (PreparedStatement stmt2 = conn.prepareStatement(sqlSPJ)) {
+      try (PreparedStatement stmt = conn.prepareStatement(sqlSPJ)) {
         for (int songId : playlist.getSongs()) {
-          stmt2.setInt(1, id);
-          stmt2.setInt(2, songId);
-          stmt2.executeUpdate();
+          stmt.setInt(1, id);
+          stmt.setInt(2, songId);
+          stmt.executeUpdate();
           newPlaylist.addSong(songId);
         }
       }
     }
     
-    public static void wipeRelations(Playlist playlist) throws Exception{
+    public static void wipeRelations(Playlist playlist, Connection connection) throws Exception{
       String sqlR = "DELETE FROM SongPlaylistJoin WHERE PlaylistID = ?;";
       
-      try (Connection conn = connector.getConnection();
-           PreparedStatement stmt = conn.prepareStatement(sqlR)) {
+      try (PreparedStatement stmt = connection.prepareStatement(sqlR)) {
         stmt.setInt(1, playlist.getID());
         stmt.executeUpdate();
       } catch (SQLException e) {
@@ -75,29 +74,27 @@ public class DBHelper {
       }
     }
     
-    public static void insertSong(Playlist playlist) throws Exception {
+    public static void insertSong(Playlist playlist, Connection connection) throws Exception {
       String sqlSPJ = "INSERT INTO SongPlaylistJoin (PlaylistID, SongID) VALUES (?, ?)";
       
-      try (Connection conn = connector.getConnection();
-           PreparedStatement stmt2 = conn.prepareStatement(sqlSPJ)) {
+      try (PreparedStatement stmt = connection.prepareStatement(sqlSPJ)) {
         for (int songId : playlist.getSongs()) {
-          stmt2.setInt(1, playlist.getID());
-          stmt2.setInt(2, songId);
-          stmt2.executeUpdate();
+          stmt.setInt(1, playlist.getID());
+          stmt.setInt(2, songId);
+          stmt.executeUpdate();
         }
       } catch (SQLException e) {
         throw new RuntimeException("somehow, could not insert anything");
       }
     }
     
-    public static void constructRelations(Playlist playlist) throws Exception {
+    public static void updateName(Playlist playlist, Connection connection) throws Exception {
       String sqlUP = "UPDATE Playlist SET Name = ? WHERE ID = ?";
       
-      try (Connection conn = connector.getConnection();
-           PreparedStatement stmt3 = conn.prepareStatement(sqlUP)) {
-        stmt3.setString(1, playlist.getName());
-        stmt3.setInt(2, playlist.getID());
-        stmt3.executeUpdate();
+      try (PreparedStatement stmt = connection.prepareStatement(sqlUP)) {
+        stmt.setString(1, playlist.getName());
+        stmt.setInt(2, playlist.getID());
+        stmt.executeUpdate();
       } catch (SQLException e) {
         throw new RuntimeException("somehow, could not update anything");
       }

@@ -145,9 +145,13 @@ public class SongDAO_DB implements MyTunesDataAccess {
 
   @Override
   public Playlist updatePlayList(Playlist playlist) throws Exception{
-    DBHelper.Playlists.wipeRelations(playlist);
-    DBHelper.Playlists.insertSong(playlist);
-    DBHelper.Playlists.constructRelations(playlist);
+    try (Connection connection = connector.getConnection();) {
+      DBHelper.Playlists.wipeRelations(playlist, connection);
+      DBHelper.Playlists.insertSong(playlist, connection);
+      DBHelper.Playlists.updateName(playlist, connection);
+    } catch (SQLException e) {
+      throw new RuntimeException("somehow, could not remove anything");
+    }
     return null;
   }
   
