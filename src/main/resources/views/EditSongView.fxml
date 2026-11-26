@@ -128,7 +128,7 @@
                      </font>
                      <styleClass>
                         <String fx:value="shadow1" />
-                        <String fx:value="green-button" />
+                        <String fx:value="alt-button" />
                      </styleClass>
                   </Button>
                </children>
