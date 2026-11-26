@@ -3,6 +3,7 @@ package dk.sea.mytunes.GUI.Controller;
 import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.GUI.TunesModel;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -67,7 +68,10 @@ public class TunesViewController {
   private TableColumn<Song, String> asTitleCol, asArtistCol, asAlbumCol, asGenreCol, asTimeCol;
   @FXML
   private TextField filtertxt;
+  @FXML
+  private Button filterBtn;
   private Playlist activePL;
+  private boolean filterActive = false;
 
   @FXML
   protected void onEditSong(ActionEvent actionEvent) throws IOException {
@@ -122,7 +126,21 @@ public class TunesViewController {
 
   @FXML
   protected void onFilterButton(ActionEvent actionEvent) throws Exception {
-    asTV.setItems(model.searchSong(filtertxt.getText()));
+    ObservableList<String> classes = filterBtn.getStyleClass();
+    if (filterActive) {
+      filterActive = false;
+      asTV.setItems(model.getAllSongs());
+      classes.remove("clear-button");
+      filterBtn.setText("Filter");
+    }
+    else {
+      filterActive = true;
+      asTV.setItems(model.searchSong(filtertxt.getText()));
+      classes.add("clear-button");
+      filterBtn.setText("Clear");
+
+    }
+
   } //Finito
 
   @FXML

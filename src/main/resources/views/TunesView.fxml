@@ -160,7 +160,7 @@
                                                 <Font size="16.0" />
                                              </font>
                                           </TextField>
-                                          <Button maxHeight="40.0" maxWidth="70.0" minHeight="40.0" minWidth="70.0" mnemonicParsing="false" onAction="#onFilterButton" prefWidth="80.0" text="Filter" HBox.hgrow="ALWAYS">
+                                          <Button fx:id="filterBtn" maxHeight="40.0" maxWidth="70.0" minHeight="40.0" minWidth="70.0" mnemonicParsing="false" onAction="#onFilterButton" prefWidth="80.0" text="Filter" HBox.hgrow="ALWAYS">
                                              <font>
                                                 <Font name="System Bold" size="16.0" />
                                              </font>

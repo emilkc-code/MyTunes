@@ -110,6 +110,12 @@
     -fx-text-fill: rgb(8, 20, 18);
 }
 
+.clear-button {
+    -btn-color: rgb(244 13 47);
+    -fx-background-color: -btn-color;
+    -fx-text-fill: rgb(8, 20, 18);
+}
+
 .green-button:hover {
     -fx-background-color: derive(-btn-color, 40%);
 }
