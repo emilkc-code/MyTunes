@@ -28,8 +28,8 @@ public class TunesViewController {
     public String title;
     public int width;
     public int height;
-
-
+    
+    
     private <C> void setupScene(ActionEvent actionEvent, Consumer<C> configurator) throws IOException {
       FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(view));
       Scene scene = new Scene(fxmlLoader.load(), width, height);
@@ -126,22 +126,29 @@ public class TunesViewController {
 
   @FXML
   protected void onFilterButton(ActionEvent actionEvent) throws Exception {
-    ObservableList<String> classes = filterBtn.getStyleClass();
     if (filterActive) {
       filterActive = false;
       asTV.setItems(model.getAllSongs());
-      classes.remove("clear-button");
-      filterBtn.setText("Filter");
+      updateFilterButton();
     }
     else {
       filterActive = true;
       asTV.setItems(model.searchSong(filtertxt.getText()));
-      classes.add("clear-button");
-      filterBtn.setText("Clear");
-
+      updateFilterButton();
     }
-
-  } //Finito
+  }
+  
+  private void updateFilterButton() {
+    ObservableList<String> classes = filterBtn.getStyleClass();
+    if (filterActive) {
+      filterBtn.setText("Filter");
+      classes.remove("clear-button");
+      filterBtn.setText("Filter");
+    } else {
+      filterBtn.setText("Clear");
+      classes.remove("clear-button");
+    }
+  }
 
   @FXML
   protected void onDeletePlaylistButton(ActionEvent actionEvent) throws Exception {
@@ -190,23 +197,14 @@ public class TunesViewController {
   }
 
   public void initialize() throws Exception {
-    // loads info
     model.initialize();
-    //playlist
-    nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
-    playlistTV.setItems(model.getPlaylist());
-    //song per playlist
     loadPlaylistSongs(model.getPlaylist().get(1));
-
-    // allsongs
-    asTitleCol.setCellValueFactory(new PropertyValueFactory<>("title"));
-    asArtistCol.setCellValueFactory(new PropertyValueFactory<>("artist"));
-    asAlbumCol.setCellValueFactory(new PropertyValueFactory<>("album"));
-    asGenreCol.setCellValueFactory(new PropertyValueFactory<>("genre"));
-    asTimeCol.setCellValueFactory(new PropertyValueFactory<>("time"));
-    asTV.setItems(model.getAllSongs());
-
-    //Listener
+    setupPlaylistTableView();
+    setupSongTableView();
+    addPlaylistTableViewListener();
+  }
+  
+  private void addPlaylistTableViewListener() {
     playlistTV.setOnMouseClicked(event -> {
       activePL = playlistTV.getSelectionModel().getSelectedItem();
       loadPlaylistSongs(activePL);
@@ -216,5 +214,19 @@ public class TunesViewController {
             throw new RuntimeException(e);
         }*/
     });
+  }
+  
+  private void setupPlaylistTableView() {
+    nameCol.setCellValueFactory(new PropertyValueFactory<>("name"));
+    playlistTV.setItems(model.getPlaylist());
+  }
+  
+  private void setupSongTableView() {
+    asTitleCol.setCellValueFactory(new PropertyValueFactory<>("title"));
+    asArtistCol.setCellValueFactory(new PropertyValueFactory<>("artist"));
+    asAlbumCol.setCellValueFactory(new PropertyValueFactory<>("album"));
+    asGenreCol.setCellValueFactory(new PropertyValueFactory<>("genre"));
+    asTimeCol.setCellValueFactory(new PropertyValueFactory<>("time"));
+    asTV.setItems(model.getAllSongs());
   }
 }
