@@ -35,15 +35,19 @@ public class Playlist {
     }
 
     public void addSong(int id) {
-        songIDs.addFirst(id);
+        songIDs.add(id);
     }
 
-    public void removeSong(int id) {songIDs.remove(id);}
+    public boolean isIDp(int id){
+        return (songIDs.contains(id));
+    }
+
+    public void removeSong(int id) {
+        songIDs.remove(songIDs.indexOf(id));}
 
     public void moveSong(boolean up, int id) {
-        if (up) {Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)-1);}
-        if (!up) {Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)+1);}
-
+       if (up) {Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)-1);}
+       if (!up) {Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)+1);}
     }
 
 

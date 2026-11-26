@@ -90,7 +90,7 @@ public class DBHelper {
       }
     }
     
-    public static void constructRelations(Playlist playlist) throws Exception {
+    public static void updatePlaylistName(Playlist playlist) throws Exception {
       String sqlUP = "UPDATE Playlist SET Name = ? WHERE ID = ?";
       
       try (Connection conn = connector.getConnection();
@@ -114,7 +114,6 @@ public class DBHelper {
       try (Connection conn = connector.getConnection();
            PreparedStatement stmt = conn.prepareStatement(sql)) {
         stmt.setInt(1, id);
-        System.out.println("Inserted ID: " + id);
         stmt.executeUpdate();
       } catch (SQLException e) {
         throw new RuntimeException("somehow, could not remove anything", e);

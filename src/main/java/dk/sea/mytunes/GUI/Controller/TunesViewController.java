@@ -167,8 +167,9 @@ public class TunesViewController {
   @FXML
   protected void onAddSongButton(ActionEvent actionEvent) throws Exception {
     // Add selected id -> active playlist
-    activePlaylist.addSong(allSongsTableView.getSelectionModel().getSelectedItem().getID());
-    saveLoader(activePlaylist, "update");
+    if (!activePlaylist.isIDp(allSongsTableView.getSelectionModel().getSelectedItem().getID()))
+    {activePlaylist.addSong(allSongsTableView.getSelectionModel().getSelectedItem().getID());
+      saveLoader(activePlaylist, "update");}
   } // Finito
 
   @FXML
@@ -192,13 +193,14 @@ public class TunesViewController {
     if (obj.getClass().equals(Song.class)) {
       allSongsTableView.setItems(model.getAllSongs());}
     if (obj.getClass().equals(Playlist.class)) {
-      playlistTableView.setItems(model.getPlaylist()); songInPlaylistListView.setItems(model.getPlaylistSongs(activePlaylist));}
-
+      playlistTableView.setItems(model.getPlaylist());
+      songInPlaylistListView.setItems(model.getPlaylistSongs(activePlaylist));
+    }
   }
 
   public void initialize() throws Exception {
     model.initialize();
-    loadPlaylistSongs(model.getPlaylist().get(1));
+    //loadPlaylistSongs(model.getPlaylist().get(1));
     setupPlaylistTableView();
     setupSongTableView();
     addPlaylistTableViewListener();

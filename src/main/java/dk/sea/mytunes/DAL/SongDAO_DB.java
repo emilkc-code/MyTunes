@@ -147,7 +147,7 @@ public class SongDAO_DB implements MyTunesDataAccess {
   public Playlist updatePlayList(Playlist playlist) throws Exception{
     DBHelper.Playlists.wipeRelations(playlist);
     DBHelper.Playlists.insertSong(playlist);
-    DBHelper.Playlists.constructRelations(playlist);
+    DBHelper.Playlists.updatePlaylistName(playlist);
     return null;
   }
   
