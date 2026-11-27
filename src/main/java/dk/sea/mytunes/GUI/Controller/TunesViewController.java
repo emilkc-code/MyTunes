@@ -90,12 +90,12 @@ public class TunesViewController {
   Duration pausedLength;
 
 
-  public void startSong(Song s){
+  private void startSong(Song s){
     musicFile = s.getPath();
     sound = new Media(new File(musicFile).toURI().toString());
     songplayer = new MediaPlayer(sound);
     pausedLength = songplayer.getCurrentTime();
-    playPauseBTN.setText("⏸");
+    updatePlayPauseButton(false);
     songplayer.play();
     titleTXT.setText(s.getTitle());
     artistTXT.setText(s.getArtist());
@@ -103,15 +103,29 @@ public class TunesViewController {
     setupVolume();
   }
 
-  public void unpauseSong(){
+  private void unpauseSong(){
     songplayer.seek(pausedLength);
-    playPauseBTN.setText("⏸");
+    updatePlayPauseButton(false);
     songplayer.play();
   }
-  public void pauseSong(){
+  private void pauseSong(){
     pausedLength = songplayer.getCurrentTime();
-    playPauseBTN.setText("▶");
+    updatePlayPauseButton(true);
     songplayer.pause();
+  }
+  private void updatePlayPauseButton(boolean paused) {
+    ObservableList<String> classes = playPauseBTN.getStyleClass();
+    if (paused) {
+      classes.remove("pause-button");
+      if (!classes.contains("play-button"))
+        classes.add("play-button");
+      playPauseBTN.setText("▶");
+    } else {
+      classes.remove("play-button");
+      if (!classes.contains("pause-button"))
+        classes.add("pause-button");
+      playPauseBTN.setText("⏸");
+    }
   }
 
 
@@ -241,7 +255,7 @@ public class TunesViewController {
   }
 
   public void saveLoader(Object obj, String change) throws Exception {
-    model.savechange(obj, change);
+    model.saveChange(obj, change);
     if (obj.getClass().equals(Song.class)) {
       allSongsTableView.setItems(model.getAllSongs());}
     if (obj.getClass().equals(Playlist.class)) {

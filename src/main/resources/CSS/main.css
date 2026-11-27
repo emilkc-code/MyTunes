@@ -133,6 +133,7 @@
     -fx-background-color: -custom-background-button;
     transition: -fx-background-color 0.15s;
     -fx-text-fill: -custom-text-alt;
+    -fx-padding: 1 1 1 1;
     -fx-background-radius: 10;
     -fx-cursor: HAND;
 }
@@ -151,6 +152,15 @@
 
 .media-button {
     -fx-background-radius: 100;
+}
+
+.pause-button {
+    -fx-font-size: 30;
+}
+
+.play-button {
+    -fx-padding: 0 0 4 4;
+    -fx-font-size: 26;
 }
 
 .alt-button {
