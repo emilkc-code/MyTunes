@@ -35,7 +35,7 @@ public class Playlist {
     }
 
     public void addSong(int id) {
-        songIDs.add(id);
+        songIDs.addFirst(id);
     }
 
     public boolean isIDp(int id){
@@ -48,6 +48,13 @@ public class Playlist {
     public void moveSong(boolean up, int id) {
        if (up) {Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)-1);}
        if (!up) {Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)+1);}
+    }
+
+
+    public void moveSong(boolean up, int id) {
+        if (up) {Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)-1);}
+        if (!up) {Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)+1);}
+
     }
 
 

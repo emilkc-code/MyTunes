@@ -12,7 +12,7 @@ import java.util.Properties;
 public class DBConnector {
 
     private static final String PROP_FILE = "Data/config.settings";
-    private SQLServerDataSource dataSource;
+    private final SQLServerDataSource dataSource;
 
     public DBConnector() throws IOException {
         Properties databaseProperties = new Properties();
@@ -32,7 +32,7 @@ public class DBConnector {
     }
 
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         DBConnector databaseConnector = new DBConnector();
 
         try (Connection connection = databaseConnector.getConnection()) {
