@@ -33,7 +33,7 @@ public class SongDAO_DB implements MyTunesDataAccess {
 
     return allSongs;
   }
-
+  
   @Override
   public List<Playlist> getAllPlaylists() {
     List<Playlist> allPlaylists = new ArrayList<>();
@@ -164,11 +164,45 @@ public class SongDAO_DB implements MyTunesDataAccess {
   
   @Override
   public void deleteSong(Song song) {
-    DBHelper.delete(DBHelper.DeleteTarget.SONG, song.getID());
+    try (Connection connection = connector.getConnection()) {
+      connection.setAutoCommit(false);
+      try {
+        DBHelper.delete(connection, DBHelper.DeleteTarget.SONG, song.getID());
+        connection.commit();
+      } catch (Exception e) {
+        try {
+          connection.rollback();
+        } catch (SQLException rollbackEx) {
+          e.addSuppressed(rollbackEx);
+        }
+        throw e;
+      } finally {
+        connection.setAutoCommit(true);
+      }
+    } catch (SQLException e) {
+      throw new RuntimeException("Failed to delete song " + song.getID(), e);
+    }
   }
 
   @Override
   public void deletePlaylist(Playlist playlist) {
-    DBHelper.delete(DBHelper.DeleteTarget.PLAYLIST, playlist.getID());
+    try (Connection connection = connector.getConnection()) {
+      connection.setAutoCommit(false);
+      try {
+        DBHelper.delete(connection, DBHelper.DeleteTarget.PLAYLIST, playlist.getID());
+        connection.commit();
+      } catch (Exception e) {
+        try {
+          connection.rollback();
+        } catch (SQLException rollbackEx) {
+          e.addSuppressed(rollbackEx);
+        }
+        throw e;
+      } finally {
+        connection.setAutoCommit(true);
+      }
+    } catch (SQLException e) {
+      throw new RuntimeException("Failed to delete playlist " + playlist.getID(), e);
+    }
   }
 }

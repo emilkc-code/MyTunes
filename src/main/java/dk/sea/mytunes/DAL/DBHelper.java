@@ -8,16 +8,6 @@ import java.io.IOException;
 import java.sql.*;
 
 public class DBHelper {
-  private static final DBConnector connector;
-
-  static {
-    try {
-      connector = new DBConnector();
-    } catch (IOException e) {
-      throw new RuntimeException(e);
-    }
-  }
-
   public static class Songs {
     public static Song makeSong(ResultSet rs) throws SQLException {
       int id = rs.getInt("ID");
@@ -136,29 +126,17 @@ public class DBHelper {
     }
   }
   
-  public static void delete(DeleteTarget target, int id) {
-    try (Connection connection = connector.getConnection()) {
-      connection.setAutoCommit(false);
-      try {
-        try (PreparedStatement joinStmt = connection.prepareStatement(target.joinSql)) {
-          joinStmt.setInt(1, id);
-          joinStmt.executeUpdate();
-        }
-        try (PreparedStatement entityStmt = connection.prepareStatement(target.entitySql)) {
-          entityStmt.setInt(1, id);
-          entityStmt.executeUpdate();
-        }
-        connection.commit();
-      } catch (SQLException e) {
-        try {
-          connection.rollback();
-        } catch (SQLException rollbackEx) {
-          e.addSuppressed(rollbackEx);
-        }
-        throw e;
-      } finally {
-        connection.setAutoCommit(true);
+  public static void delete(Connection connection, DeleteTarget target, int id) throws SQLException {
+    try {
+      try (PreparedStatement joinStmt = connection.prepareStatement(target.joinSql)) {
+        joinStmt.setInt(1, id);
+        joinStmt.executeUpdate();
       }
+      try (PreparedStatement entityStmt = connection.prepareStatement(target.entitySql)) {
+        entityStmt.setInt(1, id);
+        entityStmt.executeUpdate();
+      }
+      connection.commit();
     } catch (SQLException e) {
       throw new RuntimeException("Failed to delete " + target.name().toLowerCase() + " with ID " + id, e);
     }
