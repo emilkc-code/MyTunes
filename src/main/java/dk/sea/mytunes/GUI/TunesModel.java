@@ -5,6 +5,7 @@ import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.BLL.TunesManager;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.util.Duration;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -56,6 +57,15 @@ public class TunesModel {
         if (song) {allSongs = FXCollections.observableArrayList(manager.getSongs()); }
     }
 
+    public String formatDuration(Duration duration) {
+        if (duration == null || duration.isUnknown()) {
+            return "0:00";
+        }
+        int totalSeconds = (int) Math.floor(duration.toSeconds());
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+        return String.format("%d:%02d", minutes, seconds);
+    }
 
     public void initialize() throws Exception {
         reloadInfo(true, true);

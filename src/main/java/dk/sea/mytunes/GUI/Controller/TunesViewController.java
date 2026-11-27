@@ -3,18 +3,26 @@ package dk.sea.mytunes.GUI.Controller;
 import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.GUI.TunesModel;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
+import javafx.util.Duration;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.function.Consumer;
 
@@ -67,9 +75,46 @@ public class TunesViewController {
   @FXML
   private TextField filterTextField;
   @FXML
-  private Button filterButton;
+  private Button filterButton, playPauseBTN;
+  @FXML
+  private Label titleTXT, artistTXT, progressLBL, maxProgLBL, sipTlbl;
+  @FXML
+  Slider progressSl, volumeSl;
   private Playlist activePlaylist;
   private boolean filterActive = false;
+  String musicFile;
+  Media sound;
+  MediaPlayer songplayer;
+  boolean currentlyPlaying = false;
+  boolean paused = false;
+  Duration pausedLength;
+
+
+  public void startSong(Song s){
+    musicFile = s.getPath();
+    sound = new Media(new File(musicFile).toURI().toString());
+    songplayer = new MediaPlayer(sound);
+    pausedLength = songplayer.getCurrentTime();
+    playPauseBTN.setText("⏸");
+    songplayer.play();
+    titleTXT.setText(s.getTitle());
+    artistTXT.setText(s.getArtist());
+    setupSlider();
+    setupVolume();
+  }
+
+  public void unpauseSong(){
+    songplayer.seek(pausedLength);
+    playPauseBTN.setText("⏸");
+    songplayer.play();
+  }
+  public void pauseSong(){
+    pausedLength = songplayer.getCurrentTime();
+    playPauseBTN.setText("▶");
+    songplayer.pause();
+  }
+
+
 
   @FXML
   protected void onEditSong(ActionEvent actionEvent) throws IOException {
@@ -109,12 +154,18 @@ public class TunesViewController {
 
   @FXML
   protected void onPlayPauseButton(ActionEvent actionEvent) throws IOException {
-    System.out.println("Play/Pause");
+    if (!currentlyPlaying || !musicFile.equals(songInPlaylistListView.getSelectionModel().getSelectedItem().getPath())) {
+      startSong(songInPlaylistListView.getSelectionModel().getSelectedItem());
+      currentlyPlaying = true; }
+
+    else {
+      if (paused) { unpauseSong(); paused = false; }
+      else {pauseSong(); paused = true;}
+    }
   }
 
   @FXML
   protected void onSkipBackwardButton(ActionEvent actionEvent) throws IOException {
-    System.out.println("Skip Backwards");
   }
 
   @FXML
@@ -186,6 +237,7 @@ public class TunesViewController {
 
   public void loadPlaylistSongs(Playlist pl) {
     songInPlaylistListView.setItems(model.getPlaylistSongs(pl));
+    sipTlbl.setText(pl.getName());
   }
 
   public void saveLoader(Object obj, String change) throws Exception {
@@ -204,6 +256,7 @@ public class TunesViewController {
     setupPlaylistTableView();
     setupSongTableView();
     addPlaylistTableViewListener();
+    sipTlbl.setText("");
   }
   
   private void addPlaylistTableViewListener() {
@@ -233,4 +286,31 @@ public class TunesViewController {
     allSongsTimeColumn.setCellValueFactory(new PropertyValueFactory<>("time"));
     allSongsTableView.setItems(model.getAllSongs());
   }
+
+  private void setupSlider(){
+    songplayer.currentTimeProperty().addListener((_, _, newValue) -> {
+      progressSl.setValue(newValue.toSeconds());
+      progressLBL.setText(model.formatDuration(newValue));
+    });
+    progressSl.setOnMousePressed(_ -> songplayer.seek(Duration.seconds(progressSl.getValue())));
+    progressSl.setOnMouseDragged(_ -> songplayer.seek(Duration.seconds(progressSl.getValue())));
+    songplayer.setOnReady(() -> {
+      Duration total = sound.getDuration();
+      progressSl.setMax(total.toSeconds());
+      maxProgLBL.setText(model.formatDuration(songplayer.getTotalDuration()));
+    });
+  }
+
+  private void setupVolume(){
+    volumeSl.setOnMousePressed(_ -> {
+      songplayer.setVolume(volumeSl.getValue());
+    });
+    volumeSl.setOnMouseDragged(_ -> {
+      songplayer.setVolume(volumeSl.getValue());
+    });
+    volumeSl.setMax(1);
+
+  }
+
+
 }

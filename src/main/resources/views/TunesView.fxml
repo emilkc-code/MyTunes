@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane minHeight="300.0" minWidth="700.0" prefHeight="720.0" prefWidth="1080.0" stylesheets="@../CSS/main.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.sea.mytunes.GUI.Controller.TunesViewController">
+<AnchorPane minHeight="300.0" minWidth="700.0" prefHeight="720.0" prefWidth="1080.0" stylesheets="@../CSS/main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.sea.mytunes.GUI.Controller.TunesViewController">
    <children>
       <VBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -42,7 +42,7 @@
                                           <String fx:value="media-button" />
                                        </styleClass>
                                     </Button>
-                                    <Button maxHeight="50.0" maxWidth="50.0" minHeight="50.0" minWidth="50.0" mnemonicParsing="false" onAction="#onPlayPauseButton" text="⏸">
+                                    <Button fx:id="playPauseBTN" maxHeight="50.0" maxWidth="50.0" minHeight="50.0" minWidth="50.0" mnemonicParsing="false" onAction="#onPlayPauseButton" text="▶" textAlignment="CENTER">
                                        <font>
                                           <Font size="30.0" />
                                        </font>
@@ -82,7 +82,7 @@
                                                 </StackPane>
                                                 <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
                                                    <children>
-                                                      <Label alignment="TOP_LEFT" maxHeight="23.0" minHeight="23.0" text="{TITLE}" VBox.vgrow="ALWAYS">
+                                                      <Label fx:id="titleTXT" alignment="TOP_LEFT" maxHeight="23.0" minHeight="23.0" text="{TITLE}" VBox.vgrow="ALWAYS">
                                                          <padding>
                                                             <Insets bottom="1.0" left="1.0" right="1.0" top="-6.0" />
                                                          </padding>
@@ -90,7 +90,7 @@
                                                             <Font name="System Bold" size="20.0" />
                                                          </font>
                                                       </Label>
-                                                      <Label alignment="BOTTOM_LEFT" maxHeight="20.0" minHeight="20.0" styleClass="sub-text" text="{ARTIST}" VBox.vgrow="NEVER">
+                                                      <Label fx:id="artistTXT" alignment="BOTTOM_LEFT" maxHeight="20.0" minHeight="20.0" styleClass="sub-text" text="{ARTIST}" VBox.vgrow="NEVER">
                                                          <padding>
                                                             <Insets bottom="1.0" left="1.0" right="1.0" top="-5.0" />
                                                          </padding>
@@ -118,13 +118,13 @@
                            <children>
                               <HBox alignment="CENTER" prefWidth="100.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                                  <children>
-                                    <Label styleClass="sub-text" text="0:00">
+                                    <Label fx:id="progressLBL" styleClass="sub-text" text="0:00">
                                        <font>
                                           <Font size="18.0" />
                                        </font>
                                     </Label>
-                                    <Slider minWidth="15.0" prefWidth="15.0" HBox.hgrow="ALWAYS" />
-                                    <Label styleClass="sub-text" text="0:00">
+                                    <Slider fx:id="progressSl" minWidth="15.0" prefWidth="15.0" HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="maxProgLBL" styleClass="sub-text" text="0:00">
                                        <font>
                                           <Font size="18.0" />
                                        </font>
@@ -147,7 +147,7 @@
                                                 <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
                                              </padding>
                                           </Label>
-                                          <Slider value="100.0" HBox.hgrow="ALWAYS" />
+                                          <Slider fx:id="volumeSl" value="100.0" HBox.hgrow="ALWAYS" />
                                        </children>
                                        <padding>
                                           <Insets left="10.0" right="10.0" />
@@ -284,7 +284,7 @@
                                     </StackPane>
                                     <StackPane alignment="CENTER_RIGHT" maxHeight="40.0" minHeight="40.0" minWidth="0.0" HBox.hgrow="ALWAYS">
                                        <children>
-                                          <Label styleClass="sub-text" text="{PLAYLIST}">
+                                          <Label fx:id="sipTlbl" styleClass="sub-text" text="{PLAYLIST}">
                                              <font>
                                                 <Font size="14.0" />
                                              </font>
@@ -384,11 +384,11 @@
                               </AnchorPane>
                               <TableView fx:id="allSongsTableView" minWidth="120.0" VBox.vgrow="ALWAYS">
                                  <columns>
-                                    <TableColumn fx:id="allSongsTitleColumn" editable="false" reorderable="false" sortable="false" styleClass="left-padding" text="Title" />
-                                    <TableColumn fx:id="allSongsArtistColumn" editable="false" prefWidth="70.0" reorderable="false" sortable="false" text="Artist" />
-                                    <TableColumn fx:id="allSongsAlbumColumn" editable="false" prefWidth="70.0" reorderable="false" sortable="false" text="Album" />
-                                    <TableColumn fx:id="allSongsGenreColumn" editable="false" prefWidth="60.0" reorderable="false" sortable="false" text="Genre" />
-                                    <TableColumn fx:id="allSongsTimeColumn" editable="false" prefWidth="20.0" reorderable="false" sortable="false" text="Time">
+                                    <TableColumn fx:id="allSongsTitleColumn" editable="false" reorderable="false" styleClass="left-padding" text="Title" />
+                                    <TableColumn fx:id="allSongsArtistColumn" editable="false" prefWidth="70.0" reorderable="false" text="Artist" />
+                                    <TableColumn fx:id="allSongsAlbumColumn" editable="false" prefWidth="70.0" reorderable="false" text="Album" />
+                                    <TableColumn fx:id="allSongsGenreColumn" editable="false" prefWidth="60.0" reorderable="false" text="Genre" />
+                                    <TableColumn fx:id="allSongsTimeColumn" editable="false" prefWidth="20.0" reorderable="false" text="Time">
                                        <styleClass>
                                           <String fx:value="right-align" />
                                           <String fx:value="right-padding" />
