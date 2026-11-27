@@ -18,41 +18,41 @@ import java.io.IOException;
 import java.util.function.Consumer;
 
 public class TunesViewController {
-    public TunesViewController() throws Exception {
+  public TunesViewController() throws Exception {}
+
+  private static class SceneLoader {
+  public String view;
+  public String title;
+  public int width;
+  public int height;
+
+
+  private <C> void setupScene(ActionEvent actionEvent, Consumer<C> configurator) throws IOException {
+    FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(view));
+    Scene scene = new Scene(fxmlLoader.load(), width, height);
+
+    C controller = fxmlLoader.getController();
+    if (configurator != null) {
+      configurator.accept(controller);
     }
 
-    private class SceneLoader {
-    public String view;
-    public String title;
-    public int width;
-    public int height;
-
-
-    private <C> void setupScene(ActionEvent actionEvent, Consumer<C> configurator) throws IOException {
-      FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(view));
-      Scene scene = new Scene(fxmlLoader.load(), width, height);
-
-      C controller = fxmlLoader.getController();
-      if (configurator != null) {
-        configurator.accept(controller);
-      }
-
-      loadScene(actionEvent, scene);
-    }
-
-    private void loadScene(ActionEvent actionEvent, Scene scene) {
-      Stage stage = new Stage();
-      stage.setTitle(title);
-      stage.setScene(scene);
-
-      Window owner = ((Node) actionEvent.getSource()).getScene().getWindow();
-      stage.initOwner(owner);
-      stage.initModality(Modality.WINDOW_MODAL);
-
-      stage.showAndWait();
-    }
+    loadScene(actionEvent, scene);
   }
-  private TunesModel model = new TunesModel();
+
+  private void loadScene(ActionEvent actionEvent, Scene scene) {
+    Stage stage = new Stage();
+    stage.setTitle(title);
+    stage.setScene(scene);
+
+    Window owner = ((Node) actionEvent.getSource()).getScene().getWindow();
+    stage.initOwner(owner);
+    stage.initModality(Modality.WINDOW_MODAL);
+
+    stage.showAndWait();
+  }
+}
+
+  private final TunesModel model = new TunesModel();
 
   @FXML
   private TableView<Playlist> playlistTV;

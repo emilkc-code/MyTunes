@@ -41,8 +41,6 @@ public class EditSongViewController {
     stage.close();
   }
 
-
-
   @FXML
   protected void onSaveButton(ActionEvent event) {
     String title  = titleTextField.getText();
