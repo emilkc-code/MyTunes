@@ -7,8 +7,6 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.util.Duration;
 
-import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 public class TunesModel {
@@ -41,7 +39,7 @@ public class TunesModel {
     }
 
     public void savechange(Object obj, String change) throws Exception {
-        manager.savechange(obj, change);
+        manager.saveChange(obj, change);
         if (obj.getClass().equals(Song.class)) {reloadInfo(false, true);}
         if (obj.getClass().equals(Playlist.class)) {reloadInfo(true, false);}
 
