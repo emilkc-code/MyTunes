@@ -14,6 +14,7 @@ public class Main extends Application {
       Scene scene = new Scene(fxmlLoader.load(), 1080, 720);
       stage.setTitle("MyTunes");
       stage.setScene(scene);
+      stage.setMaximized(true);
       stage.show();
     }
 

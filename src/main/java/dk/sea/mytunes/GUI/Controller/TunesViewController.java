@@ -75,7 +75,7 @@ public class TunesViewController {
   @FXML
   private Button filterButton, playPauseBTN;
   @FXML
-  private Label titleTXT, artistTXT, progressLBL, maxProgLBL, sipTlbl;
+  private Label titleTXT, artistTXT, progressLBL, maxProgLBL, sipTlbl, nSongs;
   @FXML
   Slider progressSl, volumeSl;
   private Playlist activePlaylist;
@@ -289,12 +289,15 @@ public class TunesViewController {
     });
     
     songInPlaylistListView.setItems(model.getPlaylistSongs(pl));
+    sipTlbl.setText(pl.getName());
   }
 
   public void saveLoader(Object obj, String change) throws Exception {
     model.saveChange(obj, change);
     if (obj.getClass().equals(Song.class)) {
-      allSongsTableView.setItems(model.getAllSongs());}
+      allSongsTableView.setItems(model.getAllSongs());
+      nSongs.setText(allSongsTableView.getItems().size() + " Songs");
+    }
     System.out.println("Fire Save change song");
     if (obj.getClass().equals(Playlist.class)) {
       playlistTableView.setItems(model.getPlaylist());
@@ -309,6 +312,8 @@ public class TunesViewController {
     setupSongTableView();
     addPlaylistTableViewListener();
     sipTlbl.setText("");
+    nSongs.setText(allSongsTableView.getItems().size() + " Songs");
+
   }
   
   private void addPlaylistTableViewListener() {
