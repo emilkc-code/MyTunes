@@ -219,6 +219,10 @@
     -fx-text-fill: -custom-subtext;
 }
 
+.artist-text {
+    -fx-font-size: 13;
+}
+
 .text-field {
     -fx-background-color: -custom-background-textfield;
     transition: -fx-background-color 0.15s;

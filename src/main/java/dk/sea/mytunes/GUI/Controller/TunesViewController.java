@@ -15,6 +15,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.stage.Modality;
@@ -127,8 +128,6 @@ public class TunesViewController {
       playPauseBTN.setText("⏸");
     }
   }
-
-
 
   @FXML
   protected void onEditSong(ActionEvent actionEvent) throws IOException {
@@ -250,8 +249,35 @@ public class TunesViewController {
   } // Finito
 
   public void loadPlaylistSongs(Playlist pl) {
+    songInPlaylistListView.setCellFactory(_ -> new ListCell<>() {
+      private final VBox container = new VBox(2);
+      private final Label titleLabel = new Label();
+      private final Label artistLabel = new Label();
+      
+      {
+        titleLabel.getStyleClass().add("label");
+        artistLabel.getStyleClass().add("sub-text");
+        artistLabel.getStyleClass().add("artist-text");
+        container.getChildren().addAll(titleLabel, artistLabel);
+      }
+      
+      @Override
+      protected void updateItem(Song song, boolean empty) {
+        super.updateItem(song, empty);
+        
+        if (empty || song == null) {
+          setText(null);
+          setGraphic(null);
+        } else {
+          titleLabel.setText(song.getTitle());
+          artistLabel.setText(song.getArtist());
+          setText(null);
+          setGraphic(container);
+        }
+      }
+    });
+    
     songInPlaylistListView.setItems(model.getPlaylistSongs(pl));
-    sipTlbl.setText(pl.getName());
   }
 
   public void saveLoader(Object obj, String change) throws Exception {
