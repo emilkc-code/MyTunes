@@ -3,18 +3,15 @@ package dk.sea.mytunes.GUI.Controller;
 import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
 import dk.sea.mytunes.GUI.TunesModel;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -250,15 +247,19 @@ public class TunesViewController {
 
   public void loadPlaylistSongs(Playlist pl) {
     songInPlaylistListView.setCellFactory(_ -> new ListCell<>() {
-      private final VBox container = new VBox(2);
+      private final HBox hbox = new HBox(4);
+      private final VBox vbox = new VBox(-5);
+      private final Label indexLabel = new Label();
       private final Label titleLabel = new Label();
       private final Label artistLabel = new Label();
       
       {
+        indexLabel.getStyleClass().add("sub-text");
         titleLabel.getStyleClass().add("label");
         artistLabel.getStyleClass().add("sub-text");
         artistLabel.getStyleClass().add("artist-text");
-        container.getChildren().addAll(titleLabel, artistLabel);
+        vbox.getChildren().addAll(titleLabel, artistLabel);
+        hbox.getChildren().addAll(indexLabel, vbox);
       }
       
       @Override
@@ -269,10 +270,11 @@ public class TunesViewController {
           setText(null);
           setGraphic(null);
         } else {
+          indexLabel.setText(pl.getSongs().indexOf(song.getID()) + 1 + "");
           titleLabel.setText(song.getTitle());
           artistLabel.setText(song.getArtist());
           setText(null);
-          setGraphic(container);
+          setGraphic(hbox);
         }
       }
     });
