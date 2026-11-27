@@ -140,7 +140,13 @@ public class TunesViewController {
     sceneLoader.height = 478;
 
     sceneLoader.setupScene(actionEvent,
-                           (EditSongViewController controller) -> controller.setIsEditing(isEditing)
+                           (EditSongViewController controller) -> {
+      controller.setIsEditing(isEditing);
+      controller.setTunes(this);
+      if (isEditing) {
+        controller.setSG(allSongsTableView.getSelectionModel().getSelectedItem());
+        controller.setup();}
+    }
     );
   }
 
@@ -289,6 +295,7 @@ public class TunesViewController {
     model.saveChange(obj, change);
     if (obj.getClass().equals(Song.class)) {
       allSongsTableView.setItems(model.getAllSongs());}
+    System.out.println("Fire Save change song");
     if (obj.getClass().equals(Playlist.class)) {
       playlistTableView.setItems(model.getPlaylist());
       songInPlaylistListView.setItems(model.getPlaylistSongs(activePlaylist));

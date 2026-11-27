@@ -1,5 +1,6 @@
 package dk.sea.mytunes.GUI.Controller;
 
+import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -7,9 +8,12 @@ import javafx.scene.Node;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
+import org.w3c.dom.Text;
 
 import java.io.File;
 
@@ -20,11 +24,20 @@ public class EditSongViewController {
   @FXML
   private TextField titleTextField;
   @FXML
-  private ComboBox artistComboBox;
+  private TextField artistTXTf;
   @FXML
-  private ComboBox albumComboBox;
+  private TextField albumTXTf;
   @FXML
-  private ComboBox genreComboBox;
+  private TextField genreTXTf;
+  private TunesViewController tunes;
+  private Song sg;
+
+  public void setSG(Song sg) {
+    this.sg = sg;
+  }
+  public void setTunes(TunesViewController tunes) {
+    this.tunes = tunes;
+  }
   
   public void setIsEditing(boolean isEditing) {
     if (isEditing) {
@@ -42,18 +55,56 @@ public class EditSongViewController {
   }
   
   @FXML
-  protected void onSaveButton(ActionEvent event) {
+  protected void onSaveButton(ActionEvent event) throws Exception {
+    System.out.println("Entry? ");
     String title  = titleTextField.getText();
-    String artist = artistComboBox.getPromptText();
-    String album  = albumComboBox.getPromptText();
-    String genre  = genreComboBox.getPromptText();
+    String artist = artistTXTf.getText();
+    String album  = albumTXTf.getText();
+    String genre  = genreTXTf.getText();
+    String path = filePathTextField.getText();
 
-    Song song = new Song(-1, title, artist, album, genre, -1, "");
-    //if (BLL.isValid(song)) {
-    //  saveSong();
-      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-      stage.close();
-    //} else {
+    File file = new File(path);
+    Media med = new Media(file.toURI().toString());
+    MediaPlayer silent = new MediaPlayer(med);
+
+
+    silent.setOnReady(() -> {
+      int timeSeconds = (int) Math.round(silent.getTotalDuration().toSeconds());
+
+
+      System.out.println(timeSeconds);
+    if (modeLabel.getText().equals("New song")) {
+      Song song = new Song(-1, title, artist, album, genre, timeSeconds, path);
+      System.out.println(song.getID());
+      System.out.println(song.getTitle());
+      System.out.println(song.getArtist());
+      System.out.println(song.getAlbum());
+      System.out.println(song.getGenre());
+      System.out.println(song.getTime());
+      System.out.println(song.getPath());
+        try {
+            tunes.saveLoader(song, "create");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+    else {
+      sg.setTitle(titleTextField.getText());
+      sg.setArtist(artistTXTf.getText());
+      sg.setAlbum(albumTXTf.getText());
+      sg.setGenre(genreTXTf.getText());
+      sg.setTime(timeSeconds);
+      sg.setPath(filePathTextField.getText());
+        try {
+            tunes.saveLoader(sg, "update");
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+    });
+    //silent.dispose();
+    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    stage.close();
   }
 
   @FXML
@@ -73,5 +124,13 @@ public class EditSongViewController {
       String filePath = file.getAbsolutePath();
       filePathTextField.setText(filePath);
     }
+  }
+  @FXML
+  public void setup(){
+    titleTextField.setText(sg.getTitle());
+    artistTXTf.setText(sg.getArtist());
+    albumTXTf.setText(sg.getAlbum());
+    genreTXTf.setText(sg.getGenre());
+    filePathTextField.setText(sg.getPath());
   }
 }
