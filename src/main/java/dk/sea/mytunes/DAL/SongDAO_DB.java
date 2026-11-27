@@ -12,9 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 public class SongDAO_DB implements MyTunesDataAccess {
-
   DBConnector connector = new DBConnector();
-
   public SongDAO_DB() throws IOException {}
 
   @Override
@@ -79,7 +77,7 @@ public class SongDAO_DB implements MyTunesDataAccess {
   }
 
   @Override
-  public Song createSong(Song song) {
+  public void createSong(Song song) {
     String sql = "INSERT INTO Song (title, artist, album, genre, time, filePath) VALUES (?, ?, ?, ?, ?, ?)";
     Song newSong;
     
@@ -93,12 +91,10 @@ public class SongDAO_DB implements MyTunesDataAccess {
     } catch (SQLException e) {
       throw new RuntimeException("Failed to create song", e);
     }
-    
-    return newSong;
   }
 
   @Override
-  public Song updateSong(Song song) {
+  public void updateSong(Song song) {
     String sqlUP = "UPDATE Song SET title = ?, artist = ?, album = ?, genre = ?, time = ?, filePath = ? WHERE ID = ?";
     
     try (Connection conn = connector.getConnection();
@@ -111,11 +107,10 @@ public class SongDAO_DB implements MyTunesDataAccess {
       throw new RuntimeException("Could not update song", e);
     }
     
-    return song;
   }
 
   @Override
-  public Playlist createPlaylist(Playlist playlist) {
+  public void createPlaylist(Playlist playlist) {
     Playlist newPlaylist;
     
     try (Connection connection = connector.getConnection())
@@ -141,7 +136,6 @@ public class SongDAO_DB implements MyTunesDataAccess {
       throw new RuntimeException("Failed to create playlist or relation", e);
     }
     
-    return newPlaylist;
   }
   
   @Override
@@ -170,11 +164,11 @@ public class SongDAO_DB implements MyTunesDataAccess {
   
   @Override
   public void deleteSong(Song song) {
-    DBHelper.delete("Song", song.getID());
+    DBHelper.delete(DBHelper.DeleteTarget.SONG, song.getID());
   }
 
   @Override
   public void deletePlaylist(Playlist playlist) {
-    DBHelper.delete("Playlist", playlist.getID());
+    DBHelper.delete(DBHelper.DeleteTarget.PLAYLIST, playlist.getID());
   }
 }

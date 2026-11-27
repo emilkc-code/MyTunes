@@ -117,30 +117,50 @@ public class DBHelper {
     }
   }
   
-  public static void delete(String entityName, int id) {
-    String deleteJoinSql = "DELETE FROM SongPlaylistJoin WHERE " + entityName + "ID = ?";
-    String deleteEntitySql = "DELETE FROM " + entityName + " WHERE ID = ?";
+  public enum DeleteTarget {
+    SONG(
+            "DELETE FROM SongPlaylistJoin WHERE SongID = ?",
+            "DELETE FROM Song WHERE ID = ?"
+    ),
+    PLAYLIST(
+            "DELETE FROM SongPlaylistJoin WHERE PlaylistID = ?",
+            "DELETE FROM Playlist WHERE ID = ?"
+    );
     
+    final String joinSql;
+    final String entitySql;
+    
+    DeleteTarget(String joinSql, String entitySql) {
+      this.joinSql = joinSql;
+      this.entitySql = entitySql;
+    }
+  }
+  
+  public static void delete(DeleteTarget target, int id) {
     try (Connection connection = connector.getConnection()) {
       connection.setAutoCommit(false);
       try {
-        try (PreparedStatement joinStmt = connection.prepareStatement(deleteJoinSql)) {
+        try (PreparedStatement joinStmt = connection.prepareStatement(target.joinSql)) {
           joinStmt.setInt(1, id);
           joinStmt.executeUpdate();
         }
-        try (PreparedStatement entityStmt = connection.prepareStatement(deleteEntitySql)) {
+        try (PreparedStatement entityStmt = connection.prepareStatement(target.entitySql)) {
           entityStmt.setInt(1, id);
           entityStmt.executeUpdate();
         }
         connection.commit();
       } catch (SQLException e) {
-        connection.rollback();
+        try {
+          connection.rollback();
+        } catch (SQLException rollbackEx) {
+          e.addSuppressed(rollbackEx);
+        }
         throw e;
       } finally {
         connection.setAutoCommit(true);
       }
     } catch (SQLException e) {
-      throw new RuntimeException("Failed to delete " + entityName + " with ID " + id, e);
+      throw new RuntimeException("Failed to delete " + target.name().toLowerCase() + " with ID " + id, e);
     }
   }
 }

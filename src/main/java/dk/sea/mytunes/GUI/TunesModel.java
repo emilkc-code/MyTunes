@@ -10,12 +10,11 @@ import javafx.util.Duration;
 import java.util.List;
 
 public class TunesModel {
-    private TunesManager manager = new TunesManager();
+    private final TunesManager manager = new TunesManager();
     private ObservableList<Playlist> playlist;
     private ObservableList<Song> allSongs;
 
-    public TunesModel() throws Exception {
-    }
+    public TunesModel() throws Exception {}
 
     public ObservableList<Playlist> getPlaylist() {
         return playlist;
@@ -38,19 +37,19 @@ public class TunesModel {
         return songs;
     }
 
-    public void savechange(Object obj, String change) throws Exception {
+    public void saveChange(Object obj, String change) {
         manager.saveChange(obj, change);
         if (obj.getClass().equals(Song.class)) {reloadInfo(false, true);}
         if (obj.getClass().equals(Playlist.class)) {reloadInfo(true, false);}
 
     }
 
-    public ObservableList<Song> searchSong(String que) throws Exception {
+    public ObservableList<Song> searchSong(String que) {
         List<Song> searchResults = manager.searchSongs(que);
         return FXCollections.observableArrayList(searchResults);
     }
 
-    public void reloadInfo(boolean play, boolean song) throws Exception {
+    public void reloadInfo(boolean play, boolean song) {
         if (play) {playlist = FXCollections.observableArrayList(manager.getPlaylist()); }
         if (song) {allSongs = FXCollections.observableArrayList(manager.getSongs()); }
     }
@@ -65,7 +64,7 @@ public class TunesModel {
         return String.format("%d:%02d", minutes, seconds);
     }
 
-    public void initialize() throws Exception {
+    public void initialize() {
         reloadInfo(true, true);
 
     }
