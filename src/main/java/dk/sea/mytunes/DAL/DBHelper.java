@@ -19,27 +19,42 @@ public class DBHelper {
   }
 
   public static class Songs {
-    public static void setupPreparedStatement(PreparedStatement stmt, Song song) throws SQLException {
-      stmt.setString(1, song.getTitle());
-      stmt.setString(2, song.getArtist());;
-      stmt.setString(3, song.getAlbum());
-      stmt.setString(4, song.getGenre());
-      stmt.setInt(5, song.getTime());
-      stmt.setString(6,song.getPath());
+    public static Song makeSong(ResultSet rs) throws SQLException {
+      int id = rs.getInt("ID");
+      String title = rs.getString("title");
+      String artist = rs.getString("artist");
+      String album = rs.getString("album");
+      String genre = rs.getString("genre");
+      int timeS = rs.getInt("time");
+      String filePath = rs.getString("filePath");
+      
+      return new Song(id, title, artist, album, genre, timeS, filePath);
+    }
+    
+    public static void setupPreparedStatement(PreparedStatement ps, Song song) throws SQLException {
+      ps.setString(1, song.getTitle());
+      ps.setString(2, song.getArtist());;
+      ps.setString(3, song.getAlbum());
+      ps.setString(4, song.getGenre());
+      ps.setInt(5, song.getTime());
+      ps.setString(6,song.getPath());
     }
   }
   
   public static class Playlists {
-    public static void insertName(Connection conn, Playlist playlist) throws Exception {
+    public static int insertName(Connection conn, Playlist playlist) {
       String sqlP = "INSERT INTO Playlist (Name) VALUES (?)";
       
-      try (PreparedStatement stmt = conn.prepareStatement(sqlP, Statement.RETURN_GENERATED_KEYS)) {
-        stmt.setString(1, playlist.getName());
-        stmt.executeUpdate();
+      try (PreparedStatement ps = conn.prepareStatement(sqlP, Statement.RETURN_GENERATED_KEYS)) {
+        ps.setString(1, playlist.getName());
+        ps.executeUpdate();
+        return extractGeneratedID(ps);
+      } catch (SQLException e) {
+        throw new RuntimeException("Failed to insert name", e);
       }
     }
     
-    public static void insertRelations(Connection conn, Playlist playlist, Playlist newPlaylist, int id) throws Exception {
+    public static void insertRelations(Connection conn, Playlist playlist, Playlist newPlaylist, int id) {
       String sqlSPJ = "INSERT INTO SongPlaylistJoin (PlaylistID, SongID) VALUES (?, ?)";
       
       try (PreparedStatement stmt = conn.prepareStatement(sqlSPJ)) {
@@ -49,6 +64,8 @@ public class DBHelper {
           stmt.executeUpdate();
           newPlaylist.addSong(songId);
         }
+      } catch (SQLException e) {
+        throw new RuntimeException("Failed to insert relation", e);
       }
     }
     
@@ -59,7 +76,7 @@ public class DBHelper {
         stmt.setInt(1, playlist.getID());
         stmt.executeUpdate();
       } catch (SQLException e) {
-        throw new RuntimeException("somehow, could not remove anything");
+        throw new RuntimeException("Failed to wipe relations", e);
       }
     }
     
@@ -73,7 +90,7 @@ public class DBHelper {
           stmt.executeUpdate();
         }
       } catch (SQLException e) {
-        throw new RuntimeException("somehow, could not insert anything");
+        throw new RuntimeException("Failed to insert song", e);
       }
     }
     
@@ -85,7 +102,7 @@ public class DBHelper {
         stmt.setInt(2, playlist.getID());
         stmt.executeUpdate();
       } catch (SQLException e) {
-        throw new RuntimeException("somehow, could not update anything");
+        throw new RuntimeException("Failed to update name", e);
       }
     }
   }

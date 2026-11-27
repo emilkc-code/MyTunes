@@ -34,7 +34,7 @@ public class TunesManager {
         return dao.getAllSongs();
     }
 
-    public void savechange(Object obj, String change) throws Exception {
+    public void saveChange(Object obj, String change) throws Exception {
         switch (change) {
             case "create":
                 if (obj.getClass().equals(Song.class)) {dao.createSong((Song) obj);}
@@ -53,7 +53,6 @@ public class TunesManager {
 
     public List<Song> searchSongs(String que) throws Exception {
         List<Song> allSongs = getSongs();
-        List<Song> searchResult = sSearcher.search(allSongs, que);
-        return searchResult;
+        return sSearcher.search(allSongs, que);
     }
 }

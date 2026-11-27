@@ -1,5 +1,0 @@
-Server=127.0.0.1
-Database=MyTunes
-User=sa
-Password=YourStrongPassword123!
-Port=1433
