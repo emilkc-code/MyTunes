@@ -213,9 +213,9 @@
                               </AnchorPane>
                               <TableView fx:id="playlistTableView" minWidth="120.0" VBox.vgrow="ALWAYS">
                                 <columns>
-                                  <TableColumn fx:id="nameColumn" editable="false" maxWidth="50000.0" prefWidth="100.0" sortable="false" styleClass="left-padding" text="Name" />
-                                    <TableColumn fx:id="songsColumn" editable="false" maxWidth="50000.0" prefWidth="100.0" sortable="false" styleClass="right-align" text="Songs" />
-                                    <TableColumn fx:id="timeColumn" editable="false" maxWidth="50000.0" prefWidth="100.0" sortable="false" text="Time">
+                                  <TableColumn fx:id="playlistNameColumn" editable="false" maxWidth="50000.0" prefWidth="100.0" sortable="false" styleClass="left-padding" text="Name" />
+                                    <TableColumn fx:id="playlistSongsColumn" editable="false" maxWidth="50000.0" prefWidth="100.0" sortable="false" styleClass="right-align" text="Songs" />
+                                    <TableColumn fx:id="playlistTimeColumn" editable="false" maxWidth="50000.0" prefWidth="100.0" sortable="false" text="Time">
                                        <styleClass>
                                           <String fx:value="right-align" />
                                           <String fx:value="right-padding" />

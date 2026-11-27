@@ -63,7 +63,11 @@ public class TunesViewController {
   @FXML
   private TableView<Playlist> playlistTableView;
   @FXML
-  private TableColumn<Playlist, String> nameColumn;
+  private TableColumn<Playlist, String> playlistNameColumn;
+  @FXML
+  private TableColumn<Playlist, String> playlistSongsColumn;
+  @FXML
+  private TableColumn<Playlist, String> playlistTimeColumn;
   @FXML
   private ListView<Song> songInPlaylistListView;
   @FXML
@@ -331,7 +335,9 @@ public class TunesViewController {
   }
   
   private void setupPlaylistTableView() {
-    nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+    playlistNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+    playlistSongsColumn.setCellValueFactory(new PropertyValueFactory<>("songs"));
+    playlistTimeColumn.setCellValueFactory(new PropertyValueFactory<>("time"));
     playlistTableView.setItems(model.getPlaylist());
   }
   

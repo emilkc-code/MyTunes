@@ -24,11 +24,11 @@ public class EditSongViewController {
   @FXML
   private TextField titleTextField;
   @FXML
-  private ComboBox artistComboBox;
+  private ComboBox<String> artistComboBox;
   @FXML
-  private ComboBox albumComboBox;
+  private ComboBox<String> albumComboBox;
   @FXML
-  private ComboBox genreComboBox;
+  private ComboBox<String> genreComboBox;
   
   private TunesViewController tunes;
   private Song sg;
@@ -58,9 +58,9 @@ public class EditSongViewController {
   @FXML
   protected void onSaveButton(ActionEvent event) throws Exception {
     String title  = titleTextField.getText();
-    String artist = artistComboBox.getValue().toString();
-    String album  = albumComboBox.getValue().toString();
-    String genre  = genreComboBox.getValue().toString();
+    String artist = artistComboBox.getValue();
+    String album  = albumComboBox.getValue();
+    String genre  = genreComboBox.getValue();
     String path = filePathTextField.getText();
 
     File file = new File(path);
@@ -87,9 +87,9 @@ public class EditSongViewController {
     }
     else {
       sg.setTitle(titleTextField.getText());
-      sg.setArtist(artistComboBox.getValue().toString());
-      sg.setAlbum(albumComboBox.getValue().toString());
-      sg.setGenre(genreComboBox.getValue().toString());
+      sg.setArtist(artistComboBox.getValue());
+      sg.setAlbum(albumComboBox.getValue());
+      sg.setGenre(genreComboBox.getValue());
       sg.setTime(timeSeconds);
       sg.setPath(filePathTextField.getText());
         try {
