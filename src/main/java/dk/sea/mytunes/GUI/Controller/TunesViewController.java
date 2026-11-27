@@ -158,7 +158,10 @@ public class TunesViewController {
     sceneLoader.height = 210;
 
     sceneLoader.setupScene(actionEvent,
-                           (EditPlaylistViewController controller) -> controller.setIsEditing(isEditing)
+            (EditPlaylistViewController controller) -> {
+            controller.setIsEditing(isEditing);
+            controller.setPl(playlistTableView.getSelectionModel().getSelectedItem());
+            controller.setTunes(this);}
     );
   }
 

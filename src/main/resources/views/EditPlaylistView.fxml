@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="210.0" prefWidth="600.0" stylesheets="@../CSS/main.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.sea.mytunes.GUI.Controller.EditPlaylistViewController">
+<AnchorPane prefHeight="210.0" prefWidth="600.0" stylesheets="@../CSS/main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.sea.mytunes.GUI.Controller.EditPlaylistViewController">
     <children>
         <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" spacing="20.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <children>
@@ -29,7 +29,7 @@
                                 <Font name="System Bold" size="16.0" />
                             </font>
                         </Label>
-                        <TextField maxHeight="35.0" minHeight="35.0" HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="newNameTF" maxHeight="35.0" minHeight="35.0" HBox.hgrow="ALWAYS" />
                     </children>
                     <VBox.margin>
                         <Insets left="20.0" right="20.0" />
