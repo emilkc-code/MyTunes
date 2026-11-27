@@ -12,10 +12,9 @@ import java.util.List;
 public class TunesManager {
     MyTunesDataAccess dao = new SongDAO_DB();
     SongSearcher sSearcher = new SongSearcher();
-    public TunesManager() throws IOException {
-    }
+    public TunesManager() throws IOException {}
 
-    public List<Playlist> getPlaylist() throws Exception {
+    public List<Playlist> getPlaylist() {
         // Insert songs from relation into songID list
         List<Playlist> importedList = dao.getAllPlaylists();
         for (Playlist p : importedList) {
@@ -30,11 +29,11 @@ public class TunesManager {
         return importedList;
     }
 
-    public List<Song> getSongs() throws Exception {
+    public List<Song> getSongs() {
         return dao.getAllSongs();
     }
 
-    public void saveChange(Object obj, String change) throws Exception {
+    public void saveChange(Object obj, String change) {
         switch (change) {
             case "create":
                 if (obj.getClass().equals(Song.class)) {dao.createSong((Song) obj);}
@@ -51,7 +50,7 @@ public class TunesManager {
         }
     }
 
-    public List<Song> searchSongs(String que) throws Exception {
+    public List<Song> searchSongs(String que) {
         List<Song> allSongs = getSongs();
         return sSearcher.search(allSongs, que);
     }

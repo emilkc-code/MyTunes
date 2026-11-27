@@ -15,8 +15,6 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.function.Consumer;
 
 public class TunesViewController {
@@ -166,7 +164,7 @@ public class TunesViewController {
   }
 
   public void saveLoader(Object obj, String change) throws Exception {
-    model.savechange(obj, change);
+    model.saveChange(obj, change);
     if (obj.getClass().equals(Song.class)) {asTV.setItems(model.getAllSongs());}
     if (obj.getClass().equals(Playlist.class)) {playlistTV.setItems(model.getPlaylist()); sipLV.setItems(model.getPlaylistSongs(activePL));}
 
