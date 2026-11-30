@@ -2,6 +2,8 @@ package dk.sea.mytunes.GUI.Controller;
 
 import dk.sea.mytunes.BE.Playlist;
 import dk.sea.mytunes.BE.Song;
+import dk.sea.mytunes.GUI.TunesModel;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -17,6 +19,10 @@ import org.w3c.dom.Text;
 
 import java.io.File;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class EditSongViewController {
   @FXML
@@ -33,7 +39,37 @@ public class EditSongViewController {
   
   private TunesViewController tunes;
   private Song sg;
+  
+  public TunesModel model;
 
+  public void setupComboBoxes() {
+    ObservableList<Song> list = model.getAllSongs();
+    
+    HashMap<String, Boolean> uniqueList = new HashMap<>();
+    
+    for (Song song : list) {
+      uniqueList.putIfAbsent(song.getArtist(), true);
+    }
+    artistComboBox.getItems().addAll(uniqueList.keySet());
+    
+    uniqueList.clear();
+    
+    for (Song song : list) {
+      uniqueList.putIfAbsent(song.getAlbum(), true);
+    }
+    albumComboBox.getItems().addAll(uniqueList.keySet());
+    
+    uniqueList.clear();
+    
+    for (Song song : list) {
+      String[] genres = song.getGenre().split("; ");
+      for (String genre : genres) {
+        uniqueList.putIfAbsent(genre, true);
+      }
+    }
+    genreComboBox.getItems().addAll(uniqueList.keySet());
+  }
+  
   public void setSG(Song sg) {
     this.sg = sg;
   }
@@ -106,7 +142,7 @@ public class EditSongViewController {
     FileChooser fileChooser = new FileChooser();
     fileChooser.setTitle("Select audio file");
 
-    fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Audio Files", "*.mp3", "*.wav"));
+    fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Audio Files", "*.mp3", "*.wav", "*.ogg", "*.opus", "*.flac"));
 
     File songsFolder = new File("Songs").getAbsoluteFile();
     if (songsFolder.isDirectory()) {
@@ -130,5 +166,9 @@ public class EditSongViewController {
     albumComboBox.setValue(sg.getAlbum());
     genreComboBox.setValue(sg.getGenre());
     filePathTextField.setText(sg.getPath());
+  }
+  
+  private void getAllArtists() {
+  
   }
 }

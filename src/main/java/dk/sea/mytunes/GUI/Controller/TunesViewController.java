@@ -23,41 +23,9 @@ import javafx.beans.property.SimpleStringProperty;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.function.Consumer;
 
 public class TunesViewController {
   public TunesViewController() throws Exception {}
-
-  private static class SceneLoader {
-    public String view;
-    public String title;
-    public int width;
-    public int height;
-    
-    private <C> void setupScene(ActionEvent actionEvent, Consumer<C> configurator) throws IOException {
-      FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(view));
-      Scene scene = new Scene(fxmlLoader.load(), width, height);
-
-      C controller = fxmlLoader.getController();
-      if (configurator != null) {
-        configurator.accept(controller);
-      }
-
-      loadScene(actionEvent, scene);
-    }
-
-    private void loadScene(ActionEvent actionEvent, Scene scene) {
-      Stage stage = new Stage();
-      stage.setTitle(title);
-      stage.setScene(scene);
-
-      Window owner = ((Node) actionEvent.getSource()).getScene().getWindow();
-      stage.initOwner(owner);
-      stage.initModality(Modality.WINDOW_MODAL);
-
-      stage.showAndWait();
-    }
-  }
   
   private final TunesModel model = new TunesModel();
 
@@ -89,7 +57,7 @@ public class TunesViewController {
   Song activeSong;
   String musicFile;
   Media sound;
-  MediaPlayer songplayer;
+  MediaPlayer songPlayer;
   boolean currentlyPlaying = false;
   boolean paused = false;
   Duration pausedLength;
@@ -100,17 +68,15 @@ public class TunesViewController {
       activeSong = s;
       musicFile = s.getPath();
       sound = new Media(new File(musicFile).toURI().toString());
-      songplayer = new MediaPlayer(sound);
-      pausedLength = songplayer.getCurrentTime();
+      songPlayer = new MediaPlayer(sound);
+      pausedLength = songPlayer.getCurrentTime();
       updatePlayPauseButton(false);
-      songplayer.play();
+      songPlayer.play();
       titleTXT.setText(s.getTitle());
       artistTXT.setText(s.getArtist());
       setupSlider();
       setupVolume();
-      songplayer.setOnEndOfMedia(() ->{
-        playNext();
-      });
+      songPlayer.setOnEndOfMedia(this::playNext);
     }
   }
 
@@ -141,14 +107,14 @@ public class TunesViewController {
   }
 
   private void unpauseSong(){
-    songplayer.seek(pausedLength);
+    songPlayer.seek(pausedLength);
     updatePlayPauseButton(false);
-    songplayer.play();
+    songPlayer.play();
   }
   private void pauseSong(){
-    pausedLength = songplayer.getCurrentTime();
+    pausedLength = songPlayer.getCurrentTime();
     updatePlayPauseButton(true);
-    songplayer.pause();
+    songPlayer.pause();
   }
   private void updatePlayPauseButton(boolean paused) {
     ObservableList<String> classes = playPauseBTN.getStyleClass();
@@ -167,64 +133,49 @@ public class TunesViewController {
 
   @FXML
   protected void onEditSong(ActionEvent actionEvent) throws IOException {
-
+    FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/views/EditSongView.fxml"));
+    Scene scene = new Scene(fxmlLoader.load(), 600, 478);
+    
+    EditSongViewController controller = fxmlLoader.getController();
+    controller.model = this.model;
+    controller.setupComboBoxes();
     Button button = (Button) actionEvent.getSource();
-
-    boolean isEditing;
-    isEditing = button.getText().equals("Edit...");
-
-    SceneLoader sceneLoader = new SceneLoader();
-    sceneLoader.view  = "/views/EditSongView.fxml";
-    sceneLoader.title = "Add/Edit Playlist";
-    sceneLoader.width = 600;
-    sceneLoader.height = 478;
-
-    sceneLoader.setupScene(actionEvent,
-                           (EditSongViewController controller) -> {
-      controller.setIsEditing(isEditing);
-      controller.setTunes(this);
-      if (isEditing) {
-        if (allSongsTableView.getSelectionModel().getSelectedItem() == null) {
-          return;
-        }
-        controller.setSG(allSongsTableView.getSelectionModel().getSelectedItem());
-        controller.setup();}
-    }
-    );
+    controller.setIsEditing(button.getText().equals("Edit..."));
+    
+    showEditSongPlaylist(actionEvent, scene);
   }
 
   @FXML
   protected void onEditPlaylist(ActionEvent actionEvent) throws IOException {
-    if (playlistTableView.getSelectionModel().getSelectedItem() == null) {
-      return;
-    }
+    FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/views/EditPlaylistView.fxml"));
+    Scene scene = new Scene(fxmlLoader.load(), 600, 210);
     
+    EditPlaylistViewController controller = fxmlLoader.getController();
     Button button = (Button) actionEvent.getSource();
-
-    boolean isEditing;
-    isEditing = button.getText().equals("Edit...");
-
-    SceneLoader sceneLoader = new SceneLoader();
-    sceneLoader.view  = "/views/EditPlaylistView.fxml";
-    sceneLoader.title = "Add/Edit Playlist";
-    sceneLoader.width = 600;
-    sceneLoader.height = 210;
-
-    sceneLoader.setupScene(actionEvent,
-            (EditPlaylistViewController controller) -> {
-            controller.setIsEditing(isEditing);
-            controller.setPl(playlistTableView.getSelectionModel().getSelectedItem());
-            controller.setTunes(this);}
-    );
+    controller.setIsEditing(button.getText().equals("Edit..."));
+    
+    showEditSongPlaylist(actionEvent, scene);
   }
-
+  
+  private void showEditSongPlaylist(ActionEvent actionEvent, Scene scene) {
+    Stage stage = new Stage();
+    stage.setTitle("Add/Edit Song");
+    stage.setScene(scene);
+    
+    Window owner = ((Node) actionEvent.getSource()).getScene().getWindow();
+    stage.initOwner(owner);
+    stage.initModality(Modality.WINDOW_MODAL);
+    
+    stage.showAndWait();
+  }
+  
   @FXML
   protected void onPlayPauseButton(ActionEvent actionEvent) throws IOException {
     Song s = songInPlaylistListView.getSelectionModel().getSelectedItem();
 
     if (s != null && (!currentlyPlaying || !musicFile.equals(s.getPath()))) {
-      if (songplayer != null) {
-        songplayer.stop();
+      if (songPlayer != null) {
+        songPlayer.stop();
       }
       startSong(s);
       currentlyPlaying = true;
@@ -449,32 +400,32 @@ public class TunesViewController {
   }
 
   private void setupSlider(){
-    songplayer.currentTimeProperty().addListener((_, _, newValue) -> {
+    songPlayer.currentTimeProperty().addListener((_, _, newValue) -> {
       progressSl.setValue(newValue.toSeconds());
       progressLBL.setText(model.formatDuration(newValue));
     });
-    progressSl.setOnMousePressed(_ -> songplayer.seek(Duration.seconds(progressSl.getValue())));
-    progressSl.setOnMouseDragged(_ -> songplayer.seek(Duration.seconds(progressSl.getValue())));
-    songplayer.setOnReady(() -> {
+    progressSl.setOnMousePressed(_ -> songPlayer.seek(Duration.seconds(progressSl.getValue())));
+    progressSl.setOnMouseDragged(_ -> songPlayer.seek(Duration.seconds(progressSl.getValue())));
+    songPlayer.setOnReady(() -> {
       Duration total = sound.getDuration();
       progressSl.setMax(total.toSeconds());
-      maxProgLBL.setText(model.formatDuration(songplayer.getTotalDuration()));
+      maxProgLBL.setText(model.formatDuration(songPlayer.getTotalDuration()));
     });
   }
 
   private void setupVolume(){
     volumeSl.setOnMousePressed(_ -> {
-      songplayer.setVolume(volumeSl.getValue());
+      songPlayer.setVolume(volumeSl.getValue());
       tempVolume = volumeSl.getValue();
 
     });
     volumeSl.setOnMouseDragged(_ -> {
-      songplayer.setVolume(volumeSl.getValue());
+      songPlayer.setVolume(volumeSl.getValue());
       tempVolume = volumeSl.getValue();
     });
     volumeSl.setMax(1);
     if (tempVolume != null && tempVolume >= 0 && tempVolume <= 1) {
-      songplayer.setVolume(tempVolume);
+      songPlayer.setVolume(tempVolume);
     }
 
   }
