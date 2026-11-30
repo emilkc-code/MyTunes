@@ -321,14 +321,13 @@ public class TunesViewController {
     }
     playlistTableView.setItems(model.getPlaylist());
 
-    // The reload creates new objects, so find the active playlist again
     if (activePlaylist != null) {
       int activeID = activePlaylist.getID();
       activePlaylist = null;               // assume it's gone
 
       for (Playlist p : model.getPlaylist()) {
         if (p.getID() == activeID) {
-          activePlaylist = p;              // found the new version
+          activePlaylist = p;
           break;
         }
       }
