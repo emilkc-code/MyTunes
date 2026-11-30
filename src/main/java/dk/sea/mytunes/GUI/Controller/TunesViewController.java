@@ -19,6 +19,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 import javafx.util.Duration;
+import javafx.beans.property.SimpleStringProperty;
 
 import java.io.File;
 import java.io.IOException;
@@ -93,16 +94,18 @@ public class TunesViewController {
 
 
   private void startSong(Song s){
-    musicFile = s.getPath();
-    sound = new Media(new File(musicFile).toURI().toString());
-    songplayer = new MediaPlayer(sound);
-    pausedLength = songplayer.getCurrentTime();
-    updatePlayPauseButton(false);
-    songplayer.play();
-    titleTXT.setText(s.getTitle());
-    artistTXT.setText(s.getArtist());
-    setupSlider();
-    setupVolume();
+    if (s != null) {
+      musicFile = s.getPath();
+      sound = new Media(new File(musicFile).toURI().toString());
+      songplayer = new MediaPlayer(sound);
+      pausedLength = songplayer.getCurrentTime();
+      updatePlayPauseButton(false);
+      songplayer.play();
+      titleTXT.setText(s.getTitle());
+      artistTXT.setText(s.getArtist());
+      setupSlider();
+      setupVolume();
+    }
   }
 
   private void unpauseSong(){
@@ -177,13 +180,25 @@ public class TunesViewController {
 
   @FXML
   protected void onPlayPauseButton(ActionEvent actionEvent) throws IOException {
-    if (!currentlyPlaying || !musicFile.equals(songInPlaylistListView.getSelectionModel().getSelectedItem().getPath())) {
-      startSong(songInPlaylistListView.getSelectionModel().getSelectedItem());
-      currentlyPlaying = true; }
+    Song s = songInPlaylistListView.getSelectionModel().getSelectedItem();
 
+    if (s != null && (!currentlyPlaying || !musicFile.equals(s.getPath()))) {
+      if (songplayer != null) {
+        songplayer.stop();
+      }
+      startSong(s);
+      currentlyPlaying = true;
+      paused = false;
+    }
+    else if (!currentlyPlaying) {
+    }
+    else if (paused) {
+      unpauseSong();
+      paused = false;
+    }
     else {
-      if (paused) { unpauseSong(); paused = false; }
-      else {pauseSong(); paused = true;}
+      pauseSong();
+      paused = true;
     }
   }
 
@@ -298,14 +313,28 @@ public class TunesViewController {
 
   public void saveLoader(Object obj, String change) throws Exception {
     model.saveChange(obj, change);
+
     if (obj.getClass().equals(Song.class)) {
       allSongsTableView.setItems(model.getAllSongs());
       nSongs.setText(allSongsTableView.getItems().size() + " Songs");
     }
-    System.out.println("Fire Save change song");
-    if (obj.getClass().equals(Playlist.class)) {
-      playlistTableView.setItems(model.getPlaylist());
-      songInPlaylistListView.setItems(model.getPlaylistSongs(activePlaylist));
+    playlistTableView.setItems(model.getPlaylist());
+
+    // The reload creates new objects, so find the active playlist again
+    if (activePlaylist != null) {
+      int activeID = activePlaylist.getID();
+      activePlaylist = model.getPlaylist().stream()
+              .filter(p -> p.getID() == activeID)
+              .findFirst()
+              .orElse(null);
+    }
+
+    if (activePlaylist != null) {
+      playlistTableView.getSelectionModel().select(activePlaylist);
+      loadPlaylistSongs(activePlaylist);
+    } else {
+      songInPlaylistListView.getItems().clear();
+      sipTlbl.setText("");
     }
   }
 
@@ -333,11 +362,17 @@ public class TunesViewController {
         }*/
     });
   }
-  
+
   private void setupPlaylistTableView() {
     playlistNameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
-    playlistSongsColumn.setCellValueFactory(new PropertyValueFactory<>("songs"));
-    playlistTimeColumn.setCellValueFactory(new PropertyValueFactory<>("time"));
+    playlistSongsColumn.setCellValueFactory(cellData -> {
+      int count = model.getPlaylistSongs(cellData.getValue()).size();
+      return new SimpleStringProperty(String.valueOf(count));
+    });
+    playlistTimeColumn.setCellValueFactory(cellData -> {
+      int seconds = model.getPlaylistTime(cellData.getValue());
+      return new SimpleStringProperty(model.formatDuration(Duration.seconds(seconds)));
+    });
     playlistTableView.setItems(model.getPlaylist());
   }
   

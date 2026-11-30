@@ -35,7 +35,7 @@ public class Playlist {
     }
 
     public void addSong(int id) {
-        songIDs.addFirst(id);
+        songIDs.add(id);
     }
 
     public boolean isIDp(int id){

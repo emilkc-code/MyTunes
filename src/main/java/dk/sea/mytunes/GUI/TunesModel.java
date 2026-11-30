@@ -20,6 +20,14 @@ public class TunesModel {
         return playlist;
     }
 
+    public int getPlaylistTime(Playlist pl) {
+        int total = 0;
+        for (Song s : getPlaylistSongs(pl)) {
+            total += s.getTime();
+        }
+        return total;
+    }
+
     public ObservableList<Song> getAllSongs() {
         return allSongs;
     }
@@ -39,9 +47,7 @@ public class TunesModel {
 
     public void saveChange(Object obj, String change) {
         manager.saveChange(obj, change);
-        if (obj.getClass().equals(Song.class)) {reloadInfo(false, true);}
-        if (obj.getClass().equals(Playlist.class)) {reloadInfo(true, false);}
-
+        reloadInfo(true, true);
     }
 
     public ObservableList<Song> searchSong(String que) {
@@ -59,8 +65,12 @@ public class TunesModel {
             return "0:00";
         }
         int totalSeconds = (int) Math.floor(duration.toSeconds());
-        int minutes = totalSeconds / 60;
+        int hours = totalSeconds / 3600;
+        int minutes = (totalSeconds % 3600) / 60;
         int seconds = totalSeconds % 60;
+        if (hours > 0) {
+            return String.format("%d:%02d:%02d", hours, minutes, seconds);
+        }
         return String.format("%d:%02d", minutes, seconds);
     }
 
