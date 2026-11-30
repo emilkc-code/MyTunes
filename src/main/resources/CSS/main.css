@@ -156,11 +156,13 @@
 
 .pause-button {
     -fx-font-size: 30;
+    -fx-padding: 0 0 4 2;
+
 }
 
 .play-button {
-    -fx-padding: 0 0 4 4;
-    -fx-font-size: 26;
+    -fx-padding: 0 0 2 2;
+    -fx-font-size: 30;
 }
 
 .alt-button {

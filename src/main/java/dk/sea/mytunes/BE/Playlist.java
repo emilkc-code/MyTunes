@@ -43,11 +43,16 @@ public class Playlist {
     }
 
     public void removeSong(int id) {
-        songIDs.remove((Integer) id);}
+        songIDs.remove((Integer) id);
+    }
 
     public void moveSong(boolean up, int id) {
-       if (up) {Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)-1);}
-       if (!up) {Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)+1);}
+       if (up) {
+           Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)-1);
+       }
+       if (!up) {
+           Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)+1);
+       }
     }
 
 

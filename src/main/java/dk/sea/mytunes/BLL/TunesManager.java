@@ -15,7 +15,6 @@ public class TunesManager {
     public TunesManager() throws IOException {}
 
     public List<Playlist> getPlaylist() {
-        // Insert songs from relation into songID list
         List<Playlist> importedList = dao.getAllPlaylists();
         for (Playlist p : importedList) {
             List<Integer> songIds = dao.getAllRelation().get(p.getID());

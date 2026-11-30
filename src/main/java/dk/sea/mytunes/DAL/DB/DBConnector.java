@@ -32,11 +32,11 @@ public class DBConnector {
     }
 
 
-    static void main(String[] args) throws Exception {
+    /* static void main(String[] args) throws Exception {
         DBConnector databaseConnector = new DBConnector();
 
         try (Connection connection = databaseConnector.getConnection()) {
             System.out.println("Is it open? " + !connection.isClosed());
-        } //Connection gets closed here
-    }
+        }
+    } Test connection to database  */
 }

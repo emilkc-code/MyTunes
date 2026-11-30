@@ -16,6 +16,7 @@ import javafx.stage.Window;
 import org.w3c.dom.Text;
 
 import java.io.File;
+import java.nio.file.Path;
 
 public class EditSongViewController {
   @FXML
@@ -72,13 +73,6 @@ public class EditSongViewController {
       int timeSeconds = (int) Math.round(silent.getTotalDuration().toSeconds());
     if (modeLabel.getText().equals("New song")) {
       Song song = new Song(-1, title, artist, album, genre, timeSeconds, path);
-      System.out.println(song.getID());
-      System.out.println(song.getTitle());
-      System.out.println(song.getArtist());
-      System.out.println(song.getAlbum());
-      System.out.println(song.getGenre());
-      System.out.println(song.getTime());
-      System.out.println(song.getPath());
         try {
             tunes.saveLoader(song, "create");
         } catch (Exception e) {
@@ -114,12 +108,19 @@ public class EditSongViewController {
 
     fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("Audio Files", "*.mp3", "*.wav"));
 
+    File songsFolder = new File("Songs").getAbsoluteFile();
+    if (songsFolder.isDirectory()) {
+      fileChooser.setInitialDirectory(songsFolder);
+    }
+
     Window owner = ((Node) event.getSource()).getScene().getWindow();
     File file = fileChooser.showOpenDialog(owner);
 
     if (file != null) {
-      String filePath = file.getAbsolutePath();
-      filePathTextField.setText(filePath);
+      Path root = Path.of("").toAbsolutePath();
+      Path chosen = file.toPath().toAbsolutePath();
+      Path result = chosen.startsWith(root) ? root.relativize(chosen) : chosen;
+      filePathTextField.setText(result.toString());
     }
   }
   @FXML

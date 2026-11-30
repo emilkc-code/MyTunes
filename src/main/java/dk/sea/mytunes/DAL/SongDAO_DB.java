@@ -79,15 +79,11 @@ public class SongDAO_DB implements MyTunesDataAccess {
   @Override
   public void createSong(Song song) {
     String sql = "INSERT INTO Song (title, artist, album, genre, time, filePath) VALUES (?, ?, ?, ?, ?, ?)";
-    Song newSong;
-    
     try (Connection conn = connector.getConnection();
          PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS) ) {
       DBHelper.Songs.setupPreparedStatement(ps, song);
       ps.executeUpdate();
       
-      int id = DBHelper.extractGeneratedID(ps);
-      newSong = new Song(id, song.getTitle(), song.getArtist(), song.getAlbum(), song.getGenre(), song.getTime(), song.getPath());
     } catch (SQLException e) {
       throw new RuntimeException("Failed to create song", e);
     }

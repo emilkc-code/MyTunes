@@ -191,6 +191,7 @@ public class TunesViewController {
       paused = false;
     }
     else if (!currentlyPlaying) {
+
     }
     else if (paused) {
       unpauseSong();
@@ -323,10 +324,14 @@ public class TunesViewController {
     // The reload creates new objects, so find the active playlist again
     if (activePlaylist != null) {
       int activeID = activePlaylist.getID();
-      activePlaylist = model.getPlaylist().stream()
-              .filter(p -> p.getID() == activeID)
-              .findFirst()
-              .orElse(null);
+      activePlaylist = null;               // assume it's gone
+
+      for (Playlist p : model.getPlaylist()) {
+        if (p.getID() == activeID) {
+          activePlaylist = p;              // found the new version
+          break;
+        }
+      }
     }
 
     if (activePlaylist != null) {
