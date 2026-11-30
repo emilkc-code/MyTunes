@@ -80,7 +80,7 @@
                                                 </StackPane>
                                                 <VBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
                                                    <children>
-                                                      <Label fx:id="titleTXT" alignment="TOP_LEFT" maxHeight="23.0" minHeight="23.0" text="{TITLE}" VBox.vgrow="ALWAYS">
+                                                      <Label fx:id="titleTXT" alignment="TOP_LEFT" maxHeight="23.0" minHeight="23.0" text="" VBox.vgrow="ALWAYS">
                                                          <padding>
                                                             <Insets bottom="1.0" left="1.0" right="1.0" top="-6.0" />
                                                          </padding>
@@ -88,7 +88,7 @@
                                                             <Font name="System Bold" size="20.0" />
                                                          </font>
                                                       </Label>
-                                                      <Label fx:id="artistTXT" alignment="BOTTOM_LEFT" maxHeight="20.0" minHeight="20.0" styleClass="sub-text" text="{ARTIST}" VBox.vgrow="NEVER">
+                                                      <Label fx:id="artistTXT" alignment="BOTTOM_LEFT" maxHeight="20.0" minHeight="20.0" styleClass="sub-text" text="" VBox.vgrow="NEVER">
                                                          <padding>
                                                             <Insets bottom="1.0" left="1.0" right="1.0" top="-5.0" />
                                                          </padding>

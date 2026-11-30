@@ -83,8 +83,10 @@ public class TunesViewController {
   private Label titleTXT, artistTXT, progressLBL, maxProgLBL, sipTlbl, nSongs;
   @FXML
   Slider progressSl, volumeSl;
+  private Double tempVolume = null;
   private Playlist activePlaylist;
   private boolean filterActive = false;
+  Song activeSong;
   String musicFile;
   Media sound;
   MediaPlayer songplayer;
@@ -95,6 +97,7 @@ public class TunesViewController {
 
   private void startSong(Song s){
     if (s != null) {
+      activeSong = s;
       musicFile = s.getPath();
       sound = new Media(new File(musicFile).toURI().toString());
       songplayer = new MediaPlayer(sound);
@@ -105,6 +108,35 @@ public class TunesViewController {
       artistTXT.setText(s.getArtist());
       setupSlider();
       setupVolume();
+      songplayer.setOnEndOfMedia(() ->{
+        playNext();
+      });
+    }
+  }
+
+  private void playPrev(){
+    // Find next in playlist
+    int id = activeSong.getID();
+    if (activePlaylist.getSongs().indexOf(id) != activePlaylist.getSongs().indexOf(activePlaylist.getSongs().getFirst())){
+      int nextid = activePlaylist.getSongs().get(activePlaylist.getSongs().indexOf(id) - 1);
+      for (Song s : model.getAllSongs()) {
+        if (s.getID() == nextid) {
+          startSong(s);
+        }
+      }
+    }
+  }
+
+  private void playNext(){
+    // Find next in playlist
+    int id = activeSong.getID();
+    if (activePlaylist.getSongs().indexOf(id) != activePlaylist.getSongs().size() -1){
+      int nextid = activePlaylist.getSongs().get(activePlaylist.getSongs().indexOf(id) + 1);
+      for (Song s : model.getAllSongs()) {
+        if (s.getID() == nextid) {
+          startSong(s);
+        }
+      }
     }
   }
 
@@ -135,6 +167,7 @@ public class TunesViewController {
 
   @FXML
   protected void onEditSong(ActionEvent actionEvent) throws IOException {
+
     Button button = (Button) actionEvent.getSource();
 
     boolean isEditing;
@@ -151,6 +184,9 @@ public class TunesViewController {
       controller.setIsEditing(isEditing);
       controller.setTunes(this);
       if (isEditing) {
+        if (allSongsTableView.getSelectionModel().getSelectedItem() == null) {
+          return;
+        }
         controller.setSG(allSongsTableView.getSelectionModel().getSelectedItem());
         controller.setup();}
     }
@@ -159,23 +195,25 @@ public class TunesViewController {
 
   @FXML
   protected void onEditPlaylist(ActionEvent actionEvent) throws IOException {
-    Button button = (Button) actionEvent.getSource();
+    if (playlistTableView.getSelectionModel().getSelectedItem() == null) {
+      return;
+    }
+      Button button = (Button) actionEvent.getSource();
+      boolean isEditing;
+      isEditing = button.getText().equals("Edit...");
+      SceneLoader sceneLoader = new SceneLoader();
+      sceneLoader.view = "/views/EditPlaylistView.fxml";
+      sceneLoader.title = "Add/Edit Playlist";
+      sceneLoader.width = 600;
+      sceneLoader.height = 210;
+      sceneLoader.setupScene(actionEvent,
+              (EditPlaylistViewController controller) -> {
+        controller.setIsEditing(isEditing);
+        controller.setPl(playlistTableView.getSelectionModel().getSelectedItem());
+        controller.setTunes(this);
+      }
+      );
 
-    boolean isEditing;
-    isEditing = button.getText().equals("Edit...");
-
-    SceneLoader sceneLoader = new SceneLoader();
-    sceneLoader.view  = "/views/EditPlaylistView.fxml";
-    sceneLoader.title = "Add/Edit Playlist";
-    sceneLoader.width = 600;
-    sceneLoader.height = 210;
-
-    sceneLoader.setupScene(actionEvent,
-            (EditPlaylistViewController controller) -> {
-            controller.setIsEditing(isEditing);
-            controller.setPl(playlistTableView.getSelectionModel().getSelectedItem());
-            controller.setTunes(this);}
-    );
   }
 
   @FXML
@@ -205,11 +243,12 @@ public class TunesViewController {
 
   @FXML
   protected void onSkipBackwardButton(ActionEvent actionEvent) throws IOException {
+    playPrev();
   }
 
   @FXML
   protected void onSkipForwardButton(ActionEvent actionEvent) throws IOException {
-    System.out.println("Skip Forwards");
+    playNext();
   }
 
   @FXML
@@ -406,11 +445,17 @@ public class TunesViewController {
   private void setupVolume(){
     volumeSl.setOnMousePressed(_ -> {
       songplayer.setVolume(volumeSl.getValue());
+      tempVolume = volumeSl.getValue();
+
     });
     volumeSl.setOnMouseDragged(_ -> {
       songplayer.setVolume(volumeSl.getValue());
+      tempVolume = volumeSl.getValue();
     });
     volumeSl.setMax(1);
+    if (tempVolume != null && tempVolume >= 0 && tempVolume <= 1) {
+      songplayer.setVolume(tempVolume);
+    }
 
   }
 
