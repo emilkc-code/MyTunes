@@ -133,15 +133,23 @@ public class TunesViewController {
 
   @FXML
   protected void onEditSong(ActionEvent actionEvent) throws IOException {
+    Button button = (Button) actionEvent.getSource();
+    boolean isEditing = button.getText().equals("Edit...");
+    Song s = allSongsTableView.getSelectionModel().getSelectedItem();
+    if (isEditing && s == null) {
+      return;
+    }
     FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/views/EditSongView.fxml"));
     Scene scene = new Scene(fxmlLoader.load(), 600, 478);
-    
     EditSongViewController controller = fxmlLoader.getController();
+    controller.setTunes(this);
     controller.model = this.model;
     controller.setupComboBoxes();
-    Button button = (Button) actionEvent.getSource();
-    controller.setIsEditing(button.getText().equals("Edit..."));
-    
+    controller.setIsEditing(isEditing);
+    if (isEditing) {
+      controller.setSG(s);
+      controller.setup();
+    }
     showEditSongPlaylist(actionEvent, scene);
   }
 
@@ -323,6 +331,11 @@ public class TunesViewController {
   }
 
   public void saveLoader(Object obj, String change) throws Exception {
+    if (obj.getClass().equals(Song.class) && activeSong != null) {
+      if (((Song) obj).getPath().equals(activeSong.getPath()) && ((Song) obj).getTitle().equals(activeSong.getTitle())) {
+        songPlayer.stop();
+      }
+    }
     model.saveChange(obj, change);
 
     if (obj.getClass().equals(Song.class)) {

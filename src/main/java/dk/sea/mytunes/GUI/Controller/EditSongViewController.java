@@ -39,7 +39,7 @@ public class EditSongViewController {
   
   private TunesViewController tunes;
   private Song sg;
-  
+  private MediaPlayer silent;
   public TunesModel model;
 
   public void setupComboBoxes() {
@@ -91,7 +91,7 @@ public class EditSongViewController {
     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
     stage.close();
   }
-  
+
   @FXML
   protected void onSaveButton(ActionEvent event) throws Exception {
     String title  = titleTextField.getText();
@@ -102,36 +102,36 @@ public class EditSongViewController {
 
     File file = new File(path);
     Media med = new Media(file.toURI().toString());
-    MediaPlayer silent = new MediaPlayer(med);
-
+    silent = new MediaPlayer(med);
 
     silent.setOnReady(() -> {
       int timeSeconds = (int) Math.round(silent.getTotalDuration().toSeconds());
-    if (modeLabel.getText().equals("New song")) {
-      Song song = new Song(-1, title, artist, album, genre, timeSeconds, path);
+      if (modeLabel.getText().equals("New song")) {
+        Song song = new Song(-1, title, artist, album, genre, timeSeconds, path);
         try {
-            tunes.saveLoader(song, "create");
+          tunes.saveLoader(song, "create");
         } catch (Exception e) {
-            throw new RuntimeException(e);
+          throw new RuntimeException(e);
         }
-    }
-    else {
-      sg.setTitle(titleTextField.getText());
-      sg.setArtist(artistComboBox.getValue());
-      sg.setAlbum(albumComboBox.getValue());
-      sg.setGenre(genreComboBox.getValue());
-      sg.setTime(timeSeconds);
-      sg.setPath(filePathTextField.getText());
+      }
+      else {
+        sg.setTitle(title);
+        sg.setArtist(artist);
+        sg.setAlbum(album);
+        sg.setGenre(genre);
+        sg.setTime(timeSeconds);
+        sg.setPath(path);
         try {
-            tunes.saveLoader(sg, "update");
+          tunes.saveLoader(sg, "update");
         } catch (Exception e) {
-            throw new RuntimeException(e);
+          throw new RuntimeException(e);
         }
-    }
+      }
+
+      silent.dispose();
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+      stage.close();
     });
-    //silent.dispose();
-    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-    stage.close();
   }
 
   @FXML
