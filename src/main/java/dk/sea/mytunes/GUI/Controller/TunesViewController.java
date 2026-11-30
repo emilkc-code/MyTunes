@@ -62,7 +62,7 @@ public class TunesViewController {
   private final TunesModel model = new TunesModel();
 
   @FXML
-  private TableView<Playlist> playlistTableView;
+  TableView<Playlist> playlistTableView;
   @FXML
   private TableColumn<Playlist, String> playlistNameColumn;
   @FXML
@@ -70,9 +70,9 @@ public class TunesViewController {
   @FXML
   private TableColumn<Playlist, String> playlistTimeColumn;
   @FXML
-  private ListView<Song> songInPlaylistListView;
+  ListView<Song> songInPlaylistListView;
   @FXML
-  private TableView<Song> allSongsTableView;
+  TableView<Song> allSongsTableView;
   @FXML
   private TableColumn<Song, String> allSongsTitleColumn, allSongsArtistColumn, allSongsAlbumColumn, allSongsGenreColumn, allSongsTimeColumn;
   @FXML
@@ -84,7 +84,7 @@ public class TunesViewController {
   @FXML
   Slider progressSl, volumeSl;
   private Double tempVolume = null;
-  private Playlist activePlaylist;
+  Playlist activePlaylist;
   private boolean filterActive = false;
   Song activeSong;
   String musicFile;
@@ -198,22 +198,24 @@ public class TunesViewController {
     if (playlistTableView.getSelectionModel().getSelectedItem() == null) {
       return;
     }
-      Button button = (Button) actionEvent.getSource();
-      boolean isEditing;
-      isEditing = button.getText().equals("Edit...");
-      SceneLoader sceneLoader = new SceneLoader();
-      sceneLoader.view = "/views/EditPlaylistView.fxml";
-      sceneLoader.title = "Add/Edit Playlist";
-      sceneLoader.width = 600;
-      sceneLoader.height = 210;
-      sceneLoader.setupScene(actionEvent,
-              (EditPlaylistViewController controller) -> {
-        controller.setIsEditing(isEditing);
-        controller.setPl(playlistTableView.getSelectionModel().getSelectedItem());
-        controller.setTunes(this);
-      }
-      );
+    
+    Button button = (Button) actionEvent.getSource();
 
+    boolean isEditing;
+    isEditing = button.getText().equals("Edit...");
+
+    SceneLoader sceneLoader = new SceneLoader();
+    sceneLoader.view  = "/views/EditPlaylistView.fxml";
+    sceneLoader.title = "Add/Edit Playlist";
+    sceneLoader.width = 600;
+    sceneLoader.height = 210;
+
+    sceneLoader.setupScene(actionEvent,
+            (EditPlaylistViewController controller) -> {
+            controller.setIsEditing(isEditing);
+            controller.setPl(playlistTableView.getSelectionModel().getSelectedItem());
+            controller.setTunes(this);}
+    );
   }
 
   @FXML
@@ -279,20 +281,38 @@ public class TunesViewController {
 
   @FXML
   protected void onDeletePlaylistButton(ActionEvent actionEvent) throws Exception {
-    saveLoader(playlistTableView.getSelectionModel().getSelectedItem(), "delete");
-  } // Finito
+    openConfirmationDialog(actionEvent, 1);
+  }
 
   @FXML
   protected void onDeleteSongButton(ActionEvent actionEvent) throws Exception {
-    saveLoader(allSongsTableView.getSelectionModel().getSelectedItem(), "delete");
-  } // Finito
+    openConfirmationDialog(actionEvent, 2);
+  }
 
   @FXML
   protected void onRemoveSongButton(ActionEvent actionEvent) throws Exception {
-    activePlaylist.removeSong(songInPlaylistListView.getSelectionModel().getSelectedItem().getID());
-    saveLoader(activePlaylist, "update");
-  } // Finito
+    openConfirmationDialog(actionEvent, 3);
+  }
 
+  private void openConfirmationDialog(ActionEvent actionEvent, int state) throws IOException {
+    FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/views/DeleteConfirmationView.fxml"));
+    Scene scene = new Scene(fxmlLoader.load(), 600, 150);
+    
+    DeleteConfirmationViewController controller = fxmlLoader.getController();
+    controller.state = state;
+    controller.tunesViewController = this;
+    
+    Stage stage = new Stage();
+    stage.setTitle("Confirm");
+    stage.setScene(scene);
+    
+    Window owner = ((Node) actionEvent.getSource()).getScene().getWindow();
+    stage.initOwner(owner);
+    stage.initModality(Modality.WINDOW_MODAL);
+    
+    stage.showAndWait();
+  }
+  
   @FXML
   protected void onAddSongButton(ActionEvent actionEvent) throws Exception {
     // Add selected id -> active playlist
