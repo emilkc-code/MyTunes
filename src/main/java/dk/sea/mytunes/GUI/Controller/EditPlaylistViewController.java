@@ -52,4 +52,10 @@ public class EditPlaylistViewController {
     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
     stage.close();
   }
+
+  @FXML
+  public void setup(){
+    newNameTF.setText(pl.getName());
+
+  }
 }

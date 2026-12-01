@@ -74,6 +74,19 @@ public class TunesModel {
         return String.format("%d:%02d", minutes, seconds);
     }
 
+    public String formatInteger(int time) {
+        if (time == 0) {
+            return "0:00";
+        }
+        int hours = time / 3600;
+        int minutes = (time % 3600) / 60;
+        int seconds = time % 60;
+        if (hours > 0) {
+            return String.format("%d:%02d:%02d", hours, minutes, seconds);
+        }
+        return String.format("%d:%02d", minutes, seconds);
+    }
+
     public void initialize() {
         reloadInfo(true, true);
 

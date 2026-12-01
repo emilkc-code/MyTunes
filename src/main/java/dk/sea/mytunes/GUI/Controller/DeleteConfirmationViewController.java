@@ -6,9 +6,9 @@ import javafx.scene.Node;
 import javafx.stage.Stage;
 
 public class DeleteConfirmationViewController {
-  public int state = 0;
+  private int state = 0;
   
-  public TunesViewController tunesViewController;
+  private TunesViewController tunes;
   
   @FXML
   protected void onConfirmButton(ActionEvent actionEvent) throws Exception {
@@ -26,6 +26,14 @@ public class DeleteConfirmationViewController {
     
     closeWindow(actionEvent);
   }
+
+  public void setTunes(TunesViewController tunes){
+    this.tunes = tunes;
+  }
+
+  public void setState(int state){
+    this.state = state;
+  }
   
   @FXML
   protected void onDenyButton(ActionEvent actionEvent) throws Exception {
@@ -38,13 +46,16 @@ public class DeleteConfirmationViewController {
   }
   
   private void deletePlaylist() throws Exception {
-    tunesViewController.saveLoader(tunesViewController.playlistTableView.getSelectionModel().getSelectedItem(), "delete");
+    tunes.saveLoader(tunes.playlistTableView.getSelectionModel().getSelectedItem(), "delete");
   }
   private void deleteSong() throws Exception {
-    tunesViewController.saveLoader(tunesViewController.allSongsTableView.getSelectionModel().getSelectedItem(), "delete");
+    tunes.saveLoader(tunes.allSongsTableView.getSelectionModel().getSelectedItem(), "delete");
   }
   private void removeSong() throws Exception {
-    tunesViewController.activePlaylist.removeSong(tunesViewController.songInPlaylistListView.getSelectionModel().getSelectedItem().getID());
-    tunesViewController.saveLoader(tunesViewController.activePlaylist, "update");
+    if (tunes.getActiveSong().getID() == tunes.songInPlaylistListView.getSelectionModel().getSelectedItem().getID()){
+      tunes.getSongPlayer().stop();
+    }
+      tunes.getActivePlaylist().removeSong(tunes.songInPlaylistListView.getSelectionModel().getSelectedItem().getID());
+    tunes.saveLoader(tunes.getActivePlaylist(), "update");
   }
 }
