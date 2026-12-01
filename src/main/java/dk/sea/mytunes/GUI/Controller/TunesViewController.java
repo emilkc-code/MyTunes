@@ -77,6 +77,7 @@ public class TunesViewController {
     if (s != null) {
       activeSong = s;
       activeIsPlaylist = origin.equals("playlist");
+      selectPlayingSong(s, origin);
       musicFile = s.getPath();
       sound = new Media(new File(musicFile).toURI().toString());
       songPlayer = new MediaPlayer(sound);
@@ -163,11 +164,13 @@ public class TunesViewController {
     else {
       int currentIndex = model.getAllSongs().indexOf(activeSong);
       if (activeSong.getID() == model.getAllSongs().getLast().getID()) {
+        songPlayer.stop();
         startSong(model.getAllSongs().getFirst(), "allSongs");
         activeIsPlaylist = false;
 
       }
       else {
+        songPlayer.stop();
         startSong(model.getAllSongs().get(currentIndex + 1), "allSongs");
         activeIsPlaylist = false;
 
@@ -285,6 +288,28 @@ public class TunesViewController {
     else {
       pauseSong();
       paused = true;
+    }
+  }
+
+  private void selectPlayingSong(Song s, String origin) {
+    songInPlaylistListView.getSelectionModel().clearSelection();
+    allSongsTableView.getSelectionModel().clearSelection();
+
+    if (origin.equals("playlist")) {
+      for (Song song : songInPlaylistListView.getItems()) {
+        if (song.getID() == s.getID()) {
+          songInPlaylistListView.getSelectionModel().select(song);
+          break;
+        }
+      }
+    }
+    else {
+      for (Song song : allSongsTableView.getItems()) {
+        if (song.getID() == s.getID()) {
+          allSongsTableView.getSelectionModel().select(song);
+          break;
+        }
+      }
     }
   }
 
