@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane minHeight="300.0" minWidth="700.0" prefHeight="720.0" prefWidth="1080.0" stylesheets="@../CSS/main.css" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.sea.mytunes.GUI.Controller.TunesViewController">
+<AnchorPane minHeight="300.0" minWidth="700.0" prefHeight="720.0" prefWidth="1080.0" stylesheets="@../CSS/main.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="dk.sea.mytunes.GUI.Controller.TunesViewController">
    <children>
       <VBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -313,7 +313,7 @@
                                  <children>
                                     <HBox alignment="CENTER_LEFT" spacing="5.0">
                                        <children>
-                                          <Button maxHeight="35.0" maxWidth="38.0" minHeight="35.0" mnemonicParsing="false" onAction="#onMoveSongUpButton" prefWidth="100.0" styleClass="shadow1" text="↑">
+                                          <Button fx:id="moveUpBTN" maxHeight="35.0" maxWidth="38.0" minHeight="35.0" mnemonicParsing="false" onAction="#onMoveSongUpButton" prefWidth="100.0" styleClass="shadow1" text="↑">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>
@@ -321,7 +321,7 @@
                                                 <Insets bottom="1.0" left="1.0" right="1.0" top="1.0" />
                                              </padding>
                                           </Button>
-                                          <Button maxHeight="35.0" maxWidth="38.0" minHeight="35.0" mnemonicParsing="false" onAction="#onMoveSongDownButton" prefWidth="100.0" styleClass="shadow1" text="↓">
+                                          <Button fx:id="moveDownBTN" maxHeight="35.0" maxWidth="38.0" minHeight="35.0" mnemonicParsing="false" onAction="#onMoveSongDownButton" prefWidth="100.0" styleClass="shadow1" text="↓">
                                              <font>
                                                 <Font name="System Bold" size="18.0" />
                                              </font>

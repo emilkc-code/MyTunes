@@ -46,7 +46,7 @@ public class TunesViewController {
   @FXML
   private TextField filterTextField;
   @FXML
-  private Button filterButton, playPauseBTN;
+  private Button filterButton, playPauseBTN,moveDownBTN, moveUpBTN;
   @FXML
   private Label titleTXT, artistTXT, progressLBL, maxProgLBL, sipTlbl, nSongs;
   @FXML
@@ -62,6 +62,7 @@ public class TunesViewController {
   private boolean paused = false;
   private Duration pausedLength;
   private boolean activeIsPlaylist;
+  private boolean moversVisible;
   public MediaPlayer getSongPlayer() {
     return songPlayer;
   }
@@ -403,7 +404,7 @@ public class TunesViewController {
   @FXML
   protected void onAddSongButton(ActionEvent actionEvent) throws Exception {
     // Add selected id -> active playlist
-    if (!activePlaylist.isIDp(allSongsTableView.getSelectionModel().getSelectedItem().getID()))
+    if (activePlaylist != null && !activePlaylist.isIDp(allSongsTableView.getSelectionModel().getSelectedItem().getID()))
     {activePlaylist.addSong(allSongsTableView.getSelectionModel().getSelectedItem().getID());
       saveLoader(activePlaylist, "update");}
   } // Finito
@@ -495,7 +496,7 @@ public class TunesViewController {
 
   public void initialize() throws Exception {
     model.initialize();
-    //loadPlaylistSongs(model.getPlaylist().get(1));
+    toggleVisibillity(false);
     setupPlaylistTableView();
     setupSongTableView();
     addPlaylistTableViewListener();
@@ -503,9 +504,23 @@ public class TunesViewController {
     nSongs.setText(allSongsTableView.getItems().size() + " Songs");
     allSongsTableView.setOnMouseClicked(_ -> {
       songInPlaylistListView.getSelectionModel().clearSelection();
+      toggleVisibillity(false);
+      if (allSongsTableView.getSelectionModel().getSelectedItem() != activeSong) {
+        playPauseBTN.setText("▶");
+      }
+      else {
+        playPauseBTN.setText("⏸");
+      }
     });
     songInPlaylistListView.setOnMouseClicked(_ -> {
       allSongsTableView.getSelectionModel().clearSelection();
+      toggleVisibillity(true);
+      if (songInPlaylistListView.getSelectionModel().getSelectedItem() != activeSong) {
+        playPauseBTN.setText("▶");
+      }
+      else {
+        playPauseBTN.setText("⏸");
+      }
     });
   }
   
@@ -579,5 +594,10 @@ public class TunesViewController {
 
   }
 
+  @FXML
+  private void toggleVisibillity(boolean state){
+      moveDownBTN.setVisible(state);
+      moveUpBTN.setVisible(state);
+  }
 
 }
