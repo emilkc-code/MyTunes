@@ -7,7 +7,10 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.util.Duration;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class TunesModel {
     private final TunesManager manager = new TunesManager();
@@ -31,18 +34,22 @@ public class TunesModel {
     public ObservableList<Song> getAllSongs() {
         return allSongs;
     }
-
+    
     public ObservableList<Song> getPlaylistSongs(Playlist pl) {
-        ObservableList<Song> songs = FXCollections.observableArrayList();
-        List<Integer> playlistSongIDs = pl.getSongs();
-        
+        Map<Integer, Song> songsById = new HashMap<>(allSongs.size());
         for (Song s : allSongs) {
-            if (playlistSongIDs.contains(s.getID())) {
-                songs.add(s);
+            songsById.put(s.getID(), s);
+        }
+        
+        List<Song> orderedSongs = new ArrayList<>(pl.getSongs().size());
+        for (Integer id : pl.getSongs()) {
+            Song match = songsById.get(id);
+            if (match != null) {
+                orderedSongs.add(match);
             }
         }
         
-        return songs;
+        return FXCollections.observableArrayList(orderedSongs);
     }
 
     public void saveChange(Object obj, String change) {
