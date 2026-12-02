@@ -23,6 +23,7 @@ import javafx.beans.property.SimpleStringProperty;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
 
 public class TunesViewController {
   public TunesViewController() throws Exception {}
@@ -99,84 +100,32 @@ public class TunesViewController {
   }
 
   private void playPrev(boolean isPlaylist){
-    if (activeSong == null || model.getAllSongs().isEmpty()) return;
-    int id = activeSong.getID();
-    if (isPlaylist && (activePlaylist == null || !activePlaylist.isIDp(id))) {
-      return;
-    }
-    songPlayer.stop();
-    paused = false;
-    if (isPlaylist){
-      if (activePlaylist.getSongs().indexOf(id) != activePlaylist.getSongs().indexOf(activePlaylist.getSongs().getFirst())){
-        int nextid = activePlaylist.getSongs().get(activePlaylist.getSongs().indexOf(id) - 1);
-        for (Song s : model.getAllSongs()) {
-          if (s.getID() == nextid) {
-            startSong(s, "playlist");
-            activeIsPlaylist = true;
-          }
-        }
-      }
-      else {
-        int nextid = activePlaylist.getSongs().getLast();
-        for (Song s : model.getAllSongs()) {
-          if (s.getID() == nextid) {
-            startSong(s, "playlist");
-            activeIsPlaylist = true;
-          }
-        }
-      }
-    }
-    else {
-      int currentIndex = 0;
-      for (Song s : model.getAllSongs()) {
-        if (s.getID() == id) {
-          currentIndex = model.getAllSongs().indexOf(s);
-        }
-      }
-      if (currentIndex == 0) {
-        startSong(model.getAllSongs().getLast(), "allSongs");
-        activeIsPlaylist = false;
-      }
-      else {
-        startSong(model.getAllSongs().get(currentIndex - 1), "allSongs");
-        activeIsPlaylist = false;
-      }
-    }
+    playTarget(isPlaylist, false);
   }
 
   private void playNext(Boolean isPlaylist) {
-    // Find next in playlist
-    int id = activeSong.getID();
-    int nextid = 999999;
+    playTarget(isPlaylist, true);
+  }
+
+  private void playTarget(boolean isPlaylist, boolean isNext) {
+    if (activeSong == null) {
+      return;
+    }
+    List<Song> songs;
     if (isPlaylist) {
-      if (activePlaylist.getSongs().indexOf(id) != activePlaylist.getSongs().size() - 1) {
-        nextid = activePlaylist.getSongs().get(activePlaylist.getSongs().indexOf(id) + 1);
-      } else if (activePlaylist.getSongs().indexOf(id) == activePlaylist.getSongs().size() - 1) {
-        nextid = activePlaylist.getSongs().getFirst();
-      }
-      for (Song s : model.getAllSongs()) {
-        if (s.getID() == nextid) {
-          songPlayer.stop();
-          startSong(s, "playlist");
-          activeIsPlaylist = true;
-        }
-      }
+      if (activePlaylist == null) return;
+      songs = model.getPlaylistSongs(activePlaylist);
     }
     else {
-      int currentIndex = model.getAllSongs().indexOf(activeSong);
-      if (activeSong.getID() == model.getAllSongs().getLast().getID()) {
-        songPlayer.stop();
-        startSong(model.getAllSongs().getFirst(), "allSongs");
-        activeIsPlaylist = false;
-
-      }
-      else {
-        songPlayer.stop();
-        startSong(model.getAllSongs().get(currentIndex + 1), "allSongs");
-        activeIsPlaylist = false;
-
-      }
+      songs = model.getAllSongs();
     }
+
+    Song next = model.getTargetSong(songs, activeSong, isNext);
+    if (next == null) return;
+
+    songPlayer.stop();
+    paused = false;
+    startSong(next, isPlaylist ? "playlist" : "allSongs");
   }
 
 
@@ -496,7 +445,6 @@ public class TunesViewController {
 
   public void initialize() throws Exception {
     model.initialize();
-    toggleVisibillity(false);
     setupPlaylistTableView();
     setupSongTableView();
     addPlaylistTableViewListener();
@@ -504,7 +452,6 @@ public class TunesViewController {
     nSongs.setText(allSongsTableView.getItems().size() + " Songs");
     allSongsTableView.setOnMouseClicked(_ -> {
       songInPlaylistListView.getSelectionModel().clearSelection();
-      toggleVisibillity(false);
       if (allSongsTableView.getSelectionModel().getSelectedItem() != activeSong) {
         playPauseBTN.setText("▶");
       }
@@ -513,15 +460,17 @@ public class TunesViewController {
       }
     });
     songInPlaylistListView.setOnMouseClicked(_ -> {
-      allSongsTableView.getSelectionModel().clearSelection();
-      toggleVisibillity(true);
-      if (songInPlaylistListView.getSelectionModel().getSelectedItem() != activeSong) {
-        playPauseBTN.setText("▶");
-      }
-      else {
+      if (songInPlaylistListView.getSelectionModel().getSelectedItem().getTitle().equals(activeSong.getTitle()) &&
+              songInPlaylistListView.getSelectionModel().getSelectedItem().getPath().equals(activeSong.getPath())){
         playPauseBTN.setText("⏸");
       }
+      else {
+        playPauseBTN.setText("▶");
+      }
     });
+    var songInPlaylistViewHasSelection = songInPlaylistListView.getSelectionModel().selectedItemProperty().isNotNull();
+    moveDownBTN.visibleProperty().bind(songInPlaylistViewHasSelection);
+    moveUpBTN.visibleProperty().bind(songInPlaylistViewHasSelection);
   }
   
   private void addPlaylistTableViewListener() {
@@ -593,11 +542,4 @@ public class TunesViewController {
     }
 
   }
-
-  @FXML
-  private void toggleVisibillity(boolean state){
-      moveDownBTN.setVisible(state);
-      moveUpBTN.setVisible(state);
-  }
-
 }

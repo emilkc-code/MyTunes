@@ -87,6 +87,10 @@ public class TunesModel {
         return String.format("%d:%02d", minutes, seconds);
     }
 
+    public Song getTargetSong(List<Song> songs, Song current, boolean isNext) {
+        return manager.getTargetSong(songs, current, isNext);
+    }
+
     public void initialize() {
         reloadInfo(true, true);
 

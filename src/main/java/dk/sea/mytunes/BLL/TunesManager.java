@@ -53,4 +53,17 @@ public class TunesManager {
         List<Song> allSongs = getSongs();
         return sSearcher.search(allSongs, que);
     }
+
+    public Song getTargetSong(List<Song> songs, Song current, boolean isNext) {
+        int index = -99999;
+        for (int i = 0; i < songs.size(); i++) {
+            if (songs.get(i).getID() == current.getID()) {
+                index = i;
+            }
+        }
+        if (index == -99999) return null;
+
+        int step = isNext ? 1 : -1;
+        return songs.get((index + step + songs.size()) % songs.size());
+    }
 }
