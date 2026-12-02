@@ -65,6 +65,17 @@ public class TunesModel {
             return "0:00";
         }
         int totalSeconds = (int) Math.floor(duration.toSeconds());
+        return secondsToFullString(totalSeconds);
+    }
+    
+    public String formatInteger(int time) {
+        if (time == 0) {
+            return "0:00";
+        }
+        return secondsToFullString(time);
+    }
+
+    private String secondsToFullString(int totalSeconds) {
         int hours = totalSeconds / 3600;
         int minutes = (totalSeconds % 3600) / 60;
         int seconds = totalSeconds % 60;
@@ -73,26 +84,12 @@ public class TunesModel {
         }
         return String.format("%d:%02d", minutes, seconds);
     }
-
-    public String formatInteger(int time) {
-        if (time == 0) {
-            return "0:00";
-        }
-        int hours = time / 3600;
-        int minutes = (time % 3600) / 60;
-        int seconds = time % 60;
-        if (hours > 0) {
-            return String.format("%d:%02d:%02d", hours, minutes, seconds);
-        }
-        return String.format("%d:%02d", minutes, seconds);
-    }
-
+    
     public Song getTargetSong(List<Song> songs, Song current, boolean isNext) {
         return manager.getTargetSong(songs, current, isNext);
     }
 
     public void initialize() {
         reloadInfo(true, true);
-
     }
 }
