@@ -34,14 +34,14 @@ public class TunesModel {
 
     public ObservableList<Song> getPlaylistSongs(Playlist pl) {
         ObservableList<Song> songs = FXCollections.observableArrayList();
-        for (Integer i : pl.getSongs()) {
-            for (Song s : allSongs) {
-                if (s.getID() == i) {
-                    songs.add(s);
-                    break;
-                }
+        List<Integer> playlistSongIDs = pl.getSongs();
+        
+        for (Song s : allSongs) {
+            if (playlistSongIDs.contains(s.getID())) {
+                songs.add(s);
             }
         }
+        
         return songs;
     }
 
