@@ -359,15 +359,29 @@ public class TunesViewController {
   } // Finito
 
   @FXML
+  private void reSelectXSong(int id) {
+    for (Song s : songInPlaylistListView.getItems()){
+      if (s.getID() == id) {
+        songInPlaylistListView.getSelectionModel().select(s);
+      }
+    }
+  }
+
+  @FXML
   protected void onMoveSongUpButton(ActionEvent actionEvent) throws Exception {
-    activePlaylist.moveSong(true, songInPlaylistListView.getSelectionModel().getSelectedItem().getID());
+    int id = songInPlaylistListView.getSelectionModel().getSelectedItem().getID();
+    activePlaylist.moveSong(true, id);
     saveLoader(activePlaylist, "update");
+    reSelectXSong(id);
+
   } // Finito
 
   @FXML
   protected void onMoveSongDownButton(ActionEvent actionEvent) throws Exception {
-    activePlaylist.moveSong(false, songInPlaylistListView.getSelectionModel().getSelectedItem().getID());
+    int id = songInPlaylistListView.getSelectionModel().getSelectedItem().getID();
+    activePlaylist.moveSong(false, id);
     saveLoader(activePlaylist, "update");
+    reSelectXSong(id);
   } // Finito
 
   public void loadPlaylistSongs(Playlist pl) {
@@ -460,7 +474,7 @@ public class TunesViewController {
       }
     });
     songInPlaylistListView.setOnMouseClicked(_ -> {
-      if (songInPlaylistListView.getSelectionModel().getSelectedItem().getTitle().equals(activeSong.getTitle()) &&
+      if (activeSong != null && songInPlaylistListView.getSelectionModel().getSelectedItem().getTitle().equals(activeSong.getTitle()) &&
               songInPlaylistListView.getSelectionModel().getSelectedItem().getPath().equals(activeSong.getPath())){
         playPauseBTN.setText("⏸");
       }
@@ -471,6 +485,7 @@ public class TunesViewController {
     var songInPlaylistViewHasSelection = songInPlaylistListView.getSelectionModel().selectedItemProperty().isNotNull();
     moveDownBTN.visibleProperty().bind(songInPlaylistViewHasSelection);
     moveUpBTN.visibleProperty().bind(songInPlaylistViewHasSelection);
+
   }
   
   private void addPlaylistTableViewListener() {
@@ -479,11 +494,6 @@ public class TunesViewController {
       if (activePlaylist != null) {
         loadPlaylistSongs(activePlaylist);
       }
-        /*try {
-            model.reloadInfo(true, false);
-        } catch (ExceptgetSelectionModel().getSelectedItem();ion e) {
-            throw new RuntimeException(e);
-        }*/
     });
   }
 

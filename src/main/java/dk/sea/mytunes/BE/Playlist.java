@@ -47,10 +47,10 @@ public class Playlist {
     }
 
     public void moveSong(boolean up, int id) {
-       if (up) {
+       if (up && songIDs.indexOf(id) > 0) {
            Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)-1);
        }
-       if (!up) {
+       if (!up && songIDs.indexOf(id) < songIDs.size() -1) {
            Collections.swap(songIDs, songIDs.indexOf(id), songIDs.indexOf(id)+1);
        }
     }
